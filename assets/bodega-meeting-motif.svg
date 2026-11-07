@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" aria-hidden="true">
+  <defs>
+    <g id="jar">
+      <path d="M-15,-38 h30 v8 c5,4 7,9 7,16 v38 a8,8 0 0 1 -8,8 h-28 a8,8 0 0 1 -8,-8 v-38 c0,-7 2,-12 7,-16 z"/>
+      <path d="M-13,-18 h26 M-13,4 h26"/>
+    </g>
+    <g id="can">
+      <rect x="-13" y="-30" width="26" height="58" rx="4"/>
+      <path d="M-13,-14 h26 M-13,12 h26"/>
+    </g>
+    <g id="chair">
+      <rect x="-34" y="-72" width="68" height="64" rx="10"/>
+      <path d="M-42,-2 h84 M-34,-2 l-22,88 M34,-2 l22,88 M-46,50 l76,-48 M46,50 l-76,-48 M-56,86 h24 M32,86 h24"/>
+    </g>
+  </defs>
+
+  <!-- Bodega shelves, left -->
+  <g fill="rgba(0,0,0,0.10)" stroke="rgba(245,240,225,0.105)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42,268 V58 M282,268 V58 M30,92 H294 M30,176 H294 M30,260 H294"/>
+    <use href="#jar" transform="translate(78 54)"/>
+    <use href="#can" transform="translate(126 62)"/>
+    <use href="#jar" transform="translate(178 54) scale(0.88)"/>
+    <use href="#can" transform="translate(232 62) scale(0.92)"/>
+    <use href="#can" transform="translate(78 146)"/>
+    <use href="#jar" transform="translate(132 138)"/>
+    <use href="#can" transform="translate(188 146) scale(0.9)"/>
+    <use href="#jar" transform="translate(240 138) scale(0.94)"/>
+    <path d="M62,224 h54 M136,224 h74 M230,224 h38" stroke="rgba(242,197,114,0.12)"/>
+  </g>
+
+  <!-- Bodega shelves, right -->
+  <g fill="rgba(0,0,0,0.08)" stroke="rgba(245,240,225,0.09)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M382,238 V104 M606,238 V104 M368,138 H618 M368,224 H618"/>
+    <use href="#jar" transform="translate(420 100) scale(0.92)"/>
+    <use href="#can" transform="translate(474 108)"/>
+    <use href="#jar" transform="translate(530 100)"/>
+    <use href="#can" transform="translate(578 108) scale(0.88)"/>
+    <path d="M408,196 h58 M492,196 h42 M556,196 h38" stroke="rgba(242,197,114,0.10)"/>
+  </g>
+
+  <!-- Storefront awning -->
+  <g fill="rgba(0,0,0,0.06)" stroke="rgba(242,197,114,0.11)" stroke-width="2" stroke-linecap="round">
+    <path d="M292,54 h150 l18,34 H276 z"/>
+    <path d="M276,88 c10,14 24,14 34,0 c10,14 24,14 34,0 c10,14 24,14 34,0 c10,14 24,14 34,0 c10,14 24,14 34,0 c7,10 18,12 28,4"/>
+    <path d="M306,56 l-6,31 M342,56 l-2,31 M378,56 l2,31 M414,56 l7,31"/>
+  </g>
+
+  <!-- Coffee cup, center -->
+  <g fill="rgba(0,0,0,0.10)" stroke="rgba(245,240,225,0.115)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M292,270 c-8,-14 8,-20 0,-36 M322,270 c-8,-14 8,-20 0,-36"/>
+    <path d="M272,282 h104 l-12,58 a10,10 0 0 1 -10,8 h-60 a10,10 0 0 1 -10,-8 z"/>
+    <path d="M376,294 c24,-4 34,12 27,26 c-6,13 -22,16 -36,10"/>
+    <path d="M258,360 h144" stroke="rgba(242,197,114,0.13)"/>
+  </g>
+
+  <!-- Meeting-room notice board and clock: objects only -->
+  <g fill="rgba(0,0,0,0.07)" stroke="rgba(245,240,225,0.085)" stroke-width="2" stroke-linecap="round">
+    <rect x="438" y="292" width="118" height="82" rx="8"/>
+    <path d="M458,314 h34 M458,332 h52 M458,350 h28 M516,314 h22 M516,332 h22"/>
+    <circle cx="522" cy="420" r="27"/>
+    <path d="M522,420 v-15 M522,420 h11" stroke="rgba(242,197,114,0.12)"/>
+  </g>
+
+  <!-- Folding chairs -->
+  <g fill="rgba(0,0,0,0.08)" stroke="rgba(245,240,225,0.095)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#chair" transform="translate(104 486) scale(0.88)"/>
+    <use href="#chair" transform="translate(292 492) scale(0.82)"/>
+    <use href="#chair" transform="translate(468 486) scale(0.88)"/>
+  </g>
+
+  <!-- Stoop bricks and steps -->
+  <g fill="none" stroke="rgba(245,240,225,0.075)" stroke-width="2" stroke-linecap="round">
+    <path d="M28,590 H612 M28,618 H612 M92,590 v28 M196,590 v28 M318,590 v28 M438,590 v28 M542,590 v28 M148,618 v18 M282,618 v18 M416,618 v18 M548,618 v18"/>
+    <path d="M218,574 h204 M238,558 h164" stroke="rgba(242,197,114,0.09)"/>
+  </g>
+</svg>

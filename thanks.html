@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>You're in — Cleanish Quote Pack</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    color:#f5f0e1; font-family:Georgia,serif; text-align:center; padding:64px 20px; line-height:1.5; min-height:100vh;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    background-color:#03302d;
+    background-image:
+      radial-gradient(ellipse 94% 360px at 50% -70px, rgba(242,197,114,.30), rgba(242,197,114,0) 70%),
+      radial-gradient(ellipse 76% 320px at 50% 108%, rgba(20,116,108,.42), rgba(20,116,108,0) 72%),
+      url("assets/bodega-meeting-motif.svg"),
+      linear-gradient(180deg, #064842 0%, #033f3d 36%, #032f2d 68%, #022927 100%);
+    background-position:center top, center bottom, 50% 0, center;
+    background-repeat:no-repeat, no-repeat, repeat, no-repeat;
+    background-size:auto, auto, 560px 560px, auto;
+  }
+  body::before {
+    content:""; display:block; height:5px; border-radius:999px; max-width:520px; margin:0 auto 34px;
+    background:linear-gradient(90deg, transparent, rgba(233,161,59,.72) 18%, #ffe9b0 50%, rgba(233,161,59,.72) 82%, transparent);
+    box-shadow:0 1px 0 rgba(255,250,240,.22), 0 3px 16px rgba(233,161,59,.48);
+  }
+  h1 { color:#fffaf0; text-shadow:0 2px 0 rgba(0,0,0,.38), 0 0 30px rgba(242,197,114,.30); margin-bottom:12px; line-height:1.12; }
+  p { text-shadow:0 1px 8px rgba(0,0,0,.20); }
+  a.dl {
+    display:inline-flex; align-items:center; justify-content:center; min-height:52px;
+    background:linear-gradient(180deg, #fff8dc 0%, #f7e9bd 38%, #eccb7d 72%, #dfa94d 100%); color:#063f3c;
+    padding:13px 22px; border:1px solid rgba(255,255,255,.58); border-radius:12px; text-decoration:none; font-weight:bold;
+    box-shadow:0 12px 24px rgba(0,0,0,.32), 0 3px 8px rgba(0,0,0,.20), inset 0 1px 0 #fff, inset 0 -2px 0 rgba(122,74,10,.22);
+    transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
+  }
+  a.dl:hover { filter:brightness(1.035); transform:translateY(-1px); box-shadow:0 16px 30px rgba(0,0,0,.36), 0 0 20px rgba(242,197,114,.30), inset 0 1px 0 #fff, inset 0 -2px 0 rgba(122,74,10,.20); }
+  a.dl:active { transform:translateY(1px); box-shadow:0 5px 12px rgba(0,0,0,.32), inset 0 1px 0 #fff; }
+  a.dl:focus-visible { outline:3px solid rgba(242,197,114,.88); outline-offset:3px; }
+  .foot { color:#bfd0c4; margin-top:28px; letter-spacing:.12px; }
+</style>
+</head>
+<body>
+<h1>You did the thing.</h1><p>Most people just scroll past the thing. Here's your pack:</p>
+<p style="margin-top:18px;"><a class="dl" href="assets/pack.pdf" download>Take the pack (PDF)</a></p>
+<p class="foot">Cleanish.tv — Funny until it isn't.</p>
+</body></html>

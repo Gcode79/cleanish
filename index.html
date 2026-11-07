@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cleanish Quote Pack — Vol. 1, free</title>
+<meta name="description" content="The best lines from Cleanish — an animated recovery comedy — as a free printable quote pack. Funny until it isn't.">
+<style>
+  :root {
+    --green:#033f3d; --green2:#0a5a55; --green-deep:#022927; --cream:#f5f0e1; --cream-bright:#fffaf0;
+    --dim:#c8d7cd; --amber:#e9a13b; --gold:#f2c572; --gold-pale:#ffe9b0; --ink:#022927;
+    --panel-line:rgba(242,197,114,.46); --shadow-soft:0 16px 34px rgba(0,0,0,.32);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  ::selection { background:rgba(242,197,114,.88); color:#063f3c; }
+  html { max-width:100%; overflow-x:hidden; }
+  body {
+    color:var(--cream); font-family:Georgia,'Times New Roman',serif; line-height:1.5; max-width:100%; overflow-x:hidden;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    background-color:#03302d;
+    background-image:
+      radial-gradient(ellipse 94% 360px at 50% -70px, rgba(242,197,114,.30), rgba(242,197,114,0) 70%),
+      radial-gradient(ellipse 76% 320px at 50% 108%, rgba(20,116,108,.42), rgba(20,116,108,0) 72%),
+      url("assets/bodega-meeting-motif.svg"),
+      linear-gradient(180deg, #064842 0%, var(--green) 36%, #032f2d 68%, var(--green-deep) 100%);
+    background-position:center top, center bottom, 50% 0, center;
+    background-repeat:no-repeat, no-repeat, repeat, no-repeat;
+    background-size:auto, auto, 560px 560px, auto;
+    min-height:100vh;
+  }
+  .wrap { max-width:580px; margin:0 auto; padding:42px 22px 64px; text-align:center; position:relative; isolation:isolate; }
+  .wrap::before {
+    content:""; display:block; height:5px; border-radius:999px; margin-bottom:34px;
+    background:linear-gradient(90deg, transparent, rgba(233,161,59,.72) 18%, var(--gold-pale) 50%, rgba(233,161,59,.72) 82%, transparent);
+    box-shadow:0 1px 0 rgba(255,250,240,.22), 0 3px 16px rgba(233,161,59,.48);
+  }
+  .face {
+    width:162px; height:162px; object-fit:cover; border-radius:50%; margin-top:2px;
+    border:4px solid var(--gold); outline:1px solid rgba(255,250,240,.38); outline-offset:-8px;
+    box-shadow:0 0 0 3px rgba(3,47,45,.92), 0 0 0 7px rgba(233,161,59,.58), 0 0 52px rgba(242,197,114,.42), 0 20px 38px rgba(0,0,0,.48), inset 0 0 0 1px rgba(255,255,255,.25);
+    background:var(--green2); filter:saturate(1.03) contrast(1.02);
+  }
+  .trio { display:flex; align-items:center; justify-content:center; gap:15px; }
+  .trio .side {
+    width:106px; height:106px; object-fit:cover; border-radius:50%; flex:0 0 auto;
+    border:3px solid var(--gold); outline:1px solid rgba(255,250,240,.34); outline-offset:-6px;
+    box-shadow:0 0 0 2px rgba(3,47,45,.92), 0 0 0 4.5px rgba(233,161,59,.52), 0 13px 24px rgba(0,0,0,.40), 0 0 20px rgba(242,197,114,.20);
+    background:var(--green2); filter:saturate(1.03) contrast(1.02);
+  }
+  h1 {
+    font-size:clamp(2.08rem, 9vw, 2.52rem); line-height:1.08; margin:26px 0 12px; color:var(--cream-bright); letter-spacing:.18px; font-weight:700;
+    text-shadow:0 2px 0 rgba(0,0,0,.38), 0 0 30px rgba(242,197,114,.30);
+    text-wrap:balance;
+  }
+  h1::after {
+    content:""; display:block; width:148px; height:14px; margin:14px auto 0;
+    background:
+      linear-gradient(rgba(242,197,114,.92),rgba(242,197,114,.92)) center/100% 1.5px no-repeat,
+      radial-gradient(circle 4.5px at 50% 50%, var(--gold-pale) 97%, transparent);
+    filter:drop-shadow(0 2px 5px rgba(233,161,59,.45));
+  }
+  .vol {
+    color:var(--gold); font-style:italic; margin-bottom:20px; letter-spacing:.25px;
+    display:flex; align-items:center; justify-content:center; gap:13px;
+  }
+  .vol::before, .vol::after {
+    content:""; width:36px; height:1px;
+    background:linear-gradient(90deg, transparent, rgba(242,197,114,.82));
+  }
+  .vol::after { background:linear-gradient(90deg, rgba(242,197,114,.82), transparent); }
+  p.lede { font-size:1.07rem; line-height:1.64; margin:0 auto 34px; max-width:47ch; color:#f8f3e3; text-wrap:pretty; }
+  p.lede i { color:var(--gold-pale); text-shadow:0 1px 10px rgba(233,161,59,.18); }
+  .samples {
+    display:flex; gap:12px; justify-content:center; align-items:flex-start; margin:0 auto 40px; padding:15px 11px 17px; position:relative;
+    background:linear-gradient(180deg, rgba(255,250,240,.075), rgba(0,0,0,.10));
+    border:1px solid rgba(242,197,114,.20); border-radius:19px;
+    box-shadow:0 18px 34px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,250,240,.13), inset 0 -1px 0 rgba(0,0,0,.20);
+  }
+  .samples::after {
+    content:""; position:absolute; left:9%; right:9%; bottom:7px; height:1px;
+    background:linear-gradient(90deg, transparent, rgba(242,197,114,.72), transparent);
+    box-shadow:0 2px 9px rgba(233,161,59,.35);
+  }
+  .samples img {
+    width:31%; border-radius:13px; display:block;
+    border:1px solid rgba(255,233,176,.78);
+    box-shadow:0 15px 28px rgba(0,0,0,.46), 0 3px 8px rgba(0,0,0,.30), 0 0 0 1px rgba(0,0,0,.22);
+    background:var(--green2); filter:saturate(1.04) contrast(1.02);
+  }
+  .samples img:nth-child(1) { transform:rotate(-2deg) translateY(6px); }
+  .samples img:nth-child(2) { transform:translateY(-3px) scale(1.025); border-color:var(--gold-pale); box-shadow:0 19px 34px rgba(0,0,0,.50), 0 0 22px rgba(242,197,114,.24), 0 0 0 1px rgba(0,0,0,.22); }
+  .samples img:nth-child(3) { transform:rotate(2deg) translateY(6px); }
+  .band {
+    margin:0 auto 40px; text-align:left; padding:8px 16px; position:relative;
+    background:linear-gradient(145deg, rgba(17,105,97,.76), rgba(3,47,45,.82) 58%, rgba(255,255,255,.035));
+    border:1px solid var(--panel-line); border-radius:15px;
+    box-shadow:0 15px 28px rgba(0,0,0,.30), 0 3px 8px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,250,240,.15);
+  }
+  .band .mini { padding:10px 2px; }
+  .band .mini + .mini { border-top:1px solid rgba(242,197,114,.22); }
+  .band h3 { display:inline; color:var(--cream-bright); font-size:1.02rem; line-height:1.25; letter-spacing:.1px; }
+  .band .role { display:inline; color:var(--gold); font-size:.88rem; font-style:italic; line-height:1.3; margin-left:7px; }
+  .band .intro { color:#f2ecd9; font-size:.9rem; line-height:1.42; margin-top:3px; }
+  form, #done {
+    position:relative; overflow:hidden;
+    background:linear-gradient(160deg, rgba(17,109,101,.80), rgba(3,45,43,.90) 58%, rgba(2,35,33,.95));
+    border:1px solid rgba(255,244,214,.34); border-radius:18px; padding:27px 20px 24px;
+    box-shadow:0 24px 48px rgba(0,0,0,.42), 0 4px 14px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,250,240,.18), inset 0 -1px 0 rgba(0,0,0,.25);
+  }
+  form::before, #done::before {
+    content:""; position:absolute; top:0; left:0; right:0; height:4px;
+    background:linear-gradient(90deg, rgba(233,161,59,.35), var(--gold-pale) 50%, rgba(233,161,59,.35));
+    box-shadow:0 1px 10px rgba(233,161,59,.38);
+  }
+  form::after {
+    content:""; position:absolute; top:-72px; right:-54px; width:170px; height:170px; border-radius:50%;
+    background:radial-gradient(circle, rgba(242,197,114,.16), rgba(242,197,114,0) 68%); pointer-events:none;
+  }
+  label { display:block; font-size:1.08rem; line-height:1.42; margin-bottom:14px; color:var(--cream-bright); text-shadow:0 1px 8px rgba(0,0,0,.22); position:relative; z-index:1; }
+  input[type=email] {
+    width:100%; height:54px; padding:0 16px; font-size:1rem; border-radius:12px; border:1px solid rgba(3,63,61,.20); margin-bottom:13px;
+    font-family:inherit; background:linear-gradient(180deg, #fffef9, #f7efdb); color:#173b38;
+    box-shadow:inset 0 2px 6px rgba(0,0,0,.13), inset 0 -1px 0 rgba(255,255,255,.75), 0 5px 12px rgba(0,0,0,.18);
+    position:relative; z-index:1;
+  }
+  input[type=email]::placeholder { color:#71807a; opacity:1; }
+  input[type=email]:focus { outline:none; border-color:var(--amber); box-shadow:0 0 0 4px rgba(233,161,59,.30), inset 0 2px 5px rgba(0,0,0,.09), 0 6px 14px rgba(0,0,0,.16); }
+  button, #done a.dl {
+    background:linear-gradient(180deg, #fff8dc 0%, #f7e9bd 38%, #eccb7d 72%, #dfa94d 100%); color:#063f3c;
+    border:1px solid rgba(255,255,255,.58); border-radius:12px; cursor:pointer;
+    box-shadow:0 12px 24px rgba(0,0,0,.32), 0 3px 8px rgba(0,0,0,.20), inset 0 1px 0 #fff, inset 0 -2px 0 rgba(122,74,10,.22);
+    transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
+  }
+  button {
+    width:100%; min-height:58px; padding:15px 18px; font-size:1.12rem; font-weight:bold; font-family:inherit; letter-spacing:.15px;
+    position:relative; z-index:1; overflow:hidden;
+  }
+  button::after {
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(105deg, transparent 32%, rgba(255,255,255,.38) 48%, transparent 64%);
+    transform:translateX(-125%); transition:transform .45s ease; pointer-events:none;
+  }
+  button:hover, #done a.dl:hover { filter:brightness(1.035); transform:translateY(-1px); box-shadow:0 16px 30px rgba(0,0,0,.36), 0 0 20px rgba(242,197,114,.30), inset 0 1px 0 #fff, inset 0 -2px 0 rgba(122,74,10,.20); }
+  button:hover::after { transform:translateX(125%); }
+  button:active, #done a.dl:active { transform:translateY(1px); box-shadow:0 5px 12px rgba(0,0,0,.32), inset 0 1px 0 #fff; }
+  button:disabled { opacity:.78; cursor:default; transform:none; }
+  button:focus-visible, #done a.dl:focus-visible { outline:3px solid rgba(242,197,114,.88); outline-offset:3px; }
+  .fine {
+    color:#e7dfc9; font-size:.9rem; line-height:1.5; margin-top:14px; padding:11px 12px; text-align:left;
+    background:rgba(0,0,0,.17); border-left:3px solid rgba(242,197,114,.76); border-radius:0 9px 9px 0;
+    box-shadow:inset 0 1px 0 rgba(255,250,240,.07); position:relative; z-index:1;
+  }
+  #done { display:none; }
+  #done .success-mark {
+    width:44px; height:44px; margin:1px auto 13px; display:grid; place-items:center; border-radius:50%;
+    background:radial-gradient(circle at 32% 26%, #fff8dc, #f2c572 58%, #dfa94d); color:#063f3c;
+    font-family:Arial,sans-serif; font-size:1.35rem; font-weight:800; line-height:1;
+    border:1px solid rgba(255,255,255,.62); box-shadow:0 10px 22px rgba(0,0,0,.30), 0 0 20px rgba(242,197,114,.28), inset 0 1px 0 #fff;
+  }
+  #done p { max-width:43ch; margin:0 auto; line-height:1.58; color:#f8f3e3; }
+  #done p b { color:var(--cream-bright); }
+  #done a.dl {
+    display:inline-flex; align-items:center; justify-content:center; min-height:52px; margin-top:16px; padding:13px 22px;
+    font-weight:bold; text-decoration:none;
+  }
+  #err {
+    display:none; color:#ffd0c2; margin-top:12px; font-size:.94rem; line-height:1.4; padding:10px 12px;
+    background:rgba(120,30,20,.24); border:1px solid rgba(255,180,162,.26); border-radius:9px; position:relative; z-index:1;
+  }
+  .shelf { margin:44px auto 0; text-align:center; }
+  .shelf h2 {
+    font-size:1.46rem; line-height:1.2; color:var(--cream-bright); letter-spacing:.2px; margin-bottom:8px;
+    text-shadow:0 2px 0 rgba(0,0,0,.35), 0 0 22px rgba(242,197,114,.24);
+  }
+  .shelf h2::after {
+    content:""; display:block; width:96px; height:10px; margin:9px auto 0;
+    background:
+      linear-gradient(rgba(242,197,114,.92),rgba(242,197,114,.92)) center/100% 1.5px no-repeat,
+      radial-gradient(circle 3.5px at 50% 50%, var(--gold-pale) 97%, transparent);
+    filter:drop-shadow(0 2px 5px rgba(233,161,59,.40));
+  }
+  .shelf-frame { color:#e7dfc9; font-size:.97rem; line-height:1.55; max-width:44ch; margin:0 auto 20px; }
+  .shelf-frame b { color:var(--cream-bright); }
+  .crisis {
+    text-align:left; border-radius:16px; padding:18px 18px 8px; margin-bottom:14px;
+    background:linear-gradient(165deg, #fffaf0, #f3ead2);
+    border:1px solid rgba(255,244,214,.65);
+    box-shadow:0 18px 34px rgba(0,0,0,.30), inset 0 1px 0 #fff;
+  }
+  .crisis-entry { padding:2px 0 14px; }
+  .crisis-entry + .crisis-entry { border-top:1px solid rgba(3,63,61,.16); padding-top:14px; }
+  .crisis-entry h3 { color:#063f3c; font-size:1.05rem; line-height:1.25; }
+  .crisis-entry .num {
+    display:inline-block; color:#063f3c; font-size:1.52rem; font-weight:bold; letter-spacing:.4px;
+    text-decoration:none; margin:1px 0 0; padding:11px 14px 11px 2px; border-bottom:2px solid rgba(233,161,59,.75);
+  }
+  .crisis-entry .site {
+    display:inline-block; color:#063f3c; font-weight:bold; font-size:.98rem;
+    padding:10px 12px 10px 2px; margin-top:2px;
+  }
+  .crisis-entry .num:hover { border-bottom-color:#063f3c; }
+  .crisis-entry p { color:#33524c; font-size:.92rem; line-height:1.5; }
+  .res {
+    display:block; text-align:left; text-decoration:none; padding:13px 15px; margin-bottom:10px; position:relative;
+    background:linear-gradient(145deg, rgba(17,105,97,.55), rgba(3,47,45,.68) 58%, rgba(255,255,255,.03));
+    border:1px solid var(--panel-line); border-radius:13px;
+    box-shadow:0 10px 20px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,250,240,.12);
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  .res:hover { transform:translateY(-1px); box-shadow:0 14px 26px rgba(0,0,0,.30), 0 0 16px rgba(242,197,114,.14), inset 0 1px 0 rgba(255,250,240,.14); }
+  .res h3 { color:var(--cream-bright); font-size:1rem; line-height:1.25; padding-right:18px; }
+  .res h3::after { content:"›"; position:absolute; right:14px; top:11px; color:var(--gold); font-size:1.25rem; }
+  .res p { color:#d9e2d2; font-size:.89rem; line-height:1.45; margin-top:3px; }
+  .shelf .mami { color:var(--gold-pale); font-style:italic; font-size:.95rem; line-height:1.5; margin-top:16px; text-shadow:0 1px 8px rgba(233,161,59,.16); }
+  .shelf-toggle { position:absolute; opacity:0; pointer-events:none; width:1px; height:1px; }
+  .shelf-open {
+    display:flex; align-items:center; justify-content:center; gap:9px; min-height:54px; padding:12px 16px; margin-bottom:14px; cursor:pointer;
+    color:var(--cream-bright); font-size:1rem; line-height:1.35; text-align:center;
+    background:linear-gradient(145deg, rgba(17,105,97,.55), rgba(3,47,45,.68) 58%, rgba(255,255,255,.03));
+    border:1px solid var(--panel-line); border-radius:13px;
+    box-shadow:0 10px 20px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,250,240,.12);
+  }
+  .shelf-open .chev { color:var(--gold); font-size:1.35rem; line-height:1; display:inline-block; transform:rotate(90deg); transition:transform .2s ease; }
+  .shelf-toggle:checked ~ .shelf-open .chev { transform:rotate(-90deg); }
+  .shelf-rest { display:none; }
+  .shelf-toggle:checked ~ .shelf-rest { display:block; }
+  .locbox {
+    text-align:left; border-radius:16px; padding:18px; margin-bottom:14px;
+    background:linear-gradient(160deg, rgba(17,109,101,.80), rgba(3,45,43,.90) 58%, rgba(2,35,33,.95));
+    border:1px solid rgba(255,244,214,.34);
+    box-shadow:0 18px 34px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,250,240,.15);
+  }
+  .locbox h3 { color:var(--cream-bright); font-size:1.12rem; line-height:1.3; margin-bottom:4px; }
+  .locbox .loc-sub { color:#d9e2d2; font-size:.92rem; line-height:1.5; margin-bottom:13px; }
+  .locbox .loc-row { display:flex; gap:10px; }
+  .locbox input[type=text] {
+    flex:1; min-width:0; height:56px; padding:0 15px; font-size:1rem; border-radius:12px; border:1px solid rgba(3,63,61,.20);
+    font-family:inherit; background:linear-gradient(180deg, #fffef9, #f7efdb); color:#173b38;
+    box-shadow:inset 0 2px 6px rgba(0,0,0,.13), 0 5px 12px rgba(0,0,0,.16);
+  }
+  .locbox input[type=text]:focus { outline:none; border-color:var(--amber); box-shadow:0 0 0 4px rgba(233,161,59,.30), inset 0 2px 5px rgba(0,0,0,.09); }
+  .locbox button {
+    width:auto; min-height:56px; padding:0 22px; font-size:1.05rem; flex:0 0 auto;
+  }
+  .locbox .loc-privacy { color:#bfd0c4; font-size:.86rem; line-height:1.5; margin-top:12px; }
+  .locbox .loc-err { display:none; color:#ffd0c2; font-size:.92rem; margin-top:10px; }
+  .loc-results { display:none; margin-top:16px; }
+  .loc-results .loc-near { color:var(--gold-pale); font-size:.95rem; margin-bottom:10px; }
+  .loc-results a {
+    display:block; text-decoration:none; padding:13px 15px; margin-bottom:9px; border-radius:12px;
+    background:rgba(255,250,240,.06); border:1px solid rgba(242,197,114,.40);
+  }
+  .loc-results a b { color:var(--cream-bright); font-size:1rem; display:block; line-height:1.3; }
+  .loc-results a span { color:#d9e2d2; font-size:.88rem; line-height:1.45; display:block; margin-top:2px; }
+  .loc-results a .carried { color:var(--gold); font-style:italic; }
+  footer { margin-top:44px; color:#bfd0c4; font-size:.91rem; line-height:1.58; letter-spacing:.12px; padding:25px 8px 0; position:relative; }
+  footer::before {
+    content:""; position:absolute; top:0; left:6%; right:6%; height:12px;
+    background:
+      linear-gradient(rgba(242,197,114,.78),rgba(242,197,114,.78)) center/100% 1px no-repeat,
+      radial-gradient(circle 4px at 50% 50%, var(--gold-pale) 97%, transparent);
+    filter:drop-shadow(0 2px 6px rgba(233,161,59,.35));
+  }
+  footer b { color:var(--cream); }
+  @media (max-width:420px) {
+    .wrap { padding:34px 16px 54px; }
+    .wrap::before { margin-bottom:30px; }
+    h1 { font-size:2rem; }
+    .face { width:148px; height:148px; }
+    .samples { gap:9px; padding:12px 8px 14px; }
+    .trio { gap:10px; }
+    .trio .side { width:84px; height:84px; }
+    .trio .face { width:136px; height:136px; }
+    .band { padding:6px 13px; }
+    form, #done { padding:23px 15px 20px; }
+    label { font-size:1.03rem; }
+    button { min-height:56px; }
+    .band { margin-bottom:28px; }
+    p.lede { margin-bottom:24px; }
+    .samples {
+      overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+      justify-content:flex-start; margin-bottom:28px; padding:13px 10px 15px;
+    }
+    .samples::-webkit-scrollbar { display:none; }
+    .samples img { flex:0 0 47%; width:47%; transform:none; scroll-snap-align:center; }
+    .trio .face { width:128px; height:128px; }
+    .trio .side { width:78px; height:78px; }
+    h1 { margin-top:20px; }
+    .band .mini { padding:8px 2px; }
+    .wrap { padding-top:28px; }
+    .samples img:nth-child(1), .samples img:nth-child(2), .samples img:nth-child(3) { transform:none; }
+    .shelf { margin-top:32px; }
+    footer { margin-top:30px; }
+    .wrap { padding-bottom:44px; }
+  }
+  @media (min-width:1024px) {
+    .wrap { max-width:1140px; padding:54px 40px 72px; }
+    .hero { display:grid; grid-template-columns:1.02fr .98fr; gap:54px; align-items:center; margin-bottom:44px; }
+    .hero-main { grid-column:1; grid-row:1; text-align:left; }
+    .hero-main h1 { margin-top:0; }
+    .hero-main h1::after { margin:14px auto 0 0; }
+    .hero-main .vol { justify-content:flex-start; }
+    .hero-main .vol::before { display:none; }
+    .hero-main p.lede { margin-left:0; margin-bottom:26px; }
+    .hero-main .band { margin-bottom:0; }
+    .hero .trio { grid-column:2; grid-row:1; gap:22px; }
+    .hero .trio .face { width:292px; height:292px; }
+    .hero .trio .side { width:182px; height:182px; }
+    .samples { margin-bottom:44px; }
+    form, #done { max-width:640px; margin-left:auto; margin-right:auto; }
+    .crisis { max-width:880px; margin-left:auto; margin-right:auto; }
+    .shelf-open, .shelf-toggle { display:none; }
+    .shelf-rest { display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start; }
+    .shelf-rest .locbox { grid-column:1 / -1; margin-bottom:0; }
+    .shelf-rest .res { margin-bottom:0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition:none !important; }
+  }
+</style>
+<script defer src="https://umami-jet-alpha.vercel.app/script.js" data-website-id="35b9980f-2460-46f8-9492-f55b7ac2b0f4"></script>
+
+<style id="feeling-layer">
+/* FEELING STANDARD MOCK-UP LAYER (2026-11-02) — motion + link behavior only.
+   Visuals, palette, layout, copy: unchanged from v4.3. House curve everywhere. */
+:root{ --feel-curve: cubic-bezier(0.22, 1, 0.36, 1); }
+/* Entrance choreography (Part 7 measured values) */
+@keyframes feel-rise-big { from { opacity:0; transform:translateY(38px); filter:blur(10px); } to { opacity:1; transform:translateY(0); filter:blur(0); } }
+@keyframes feel-rise { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+.hero h1{ animation:feel-rise-big .9s var(--feel-curve) both; }
+.hero .vol{ animation:feel-rise 1s var(--feel-curve) .12s both; }
+.hero .lede{ animation:feel-rise 1s var(--feel-curve) .24s both; }
+.trio img{ animation:feel-rise 1s var(--feel-curve) both; }
+.trio img:nth-child(1){ animation-delay:.08s; } .trio img:nth-child(2){ animation-delay:.16s; } .trio img:nth-child(3){ animation-delay:.24s; }
+.band .mini{ animation:feel-rise 1s var(--feel-curve) both; }
+.band .mini:nth-child(1){ animation-delay:.38s; } .band .mini:nth-child(2){ animation-delay:.46s; } .band .mini:nth-child(3){ animation-delay:.54s; }
+/* Scroll-conducted reveals: rise 24px from 30% opacity, tied to scroll where supported */
+@supports (animation-timeline: view()){
+  .feel-reveal{ animation:feel-scroll linear both; animation-timeline:view(); animation-range:entry entry 65%; }
+  @keyframes feel-scroll { from { opacity:.3; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+}
+@supports not (animation-timeline: view()){
+  .feel-reveal{ opacity:.3; transform:translateY(24px); }
+  .feel-reveal.in{ opacity:1; transform:translateY(0); transition:opacity .4s var(--feel-curve), transform .4s var(--feel-curve); }
+}
+/* Tactile answers + designed focus */
+button, .dl, .samples img, .feel-row{ transition:transform .32s var(--feel-curve), box-shadow .32s var(--feel-curve); }
+button:hover, .dl:hover{ transform:translateY(-2px); }
+.samples img:hover{ transform:translateY(-2px); }
+:focus-visible{ outline:3px solid #dfa94d; outline-offset:3px; border-radius:6px; }
+/* Hero trigger: the form comes to the visitor */
+.go-feel{ display:inline-flex; align-items:center; justify-content:center; min-height:52px; margin-top:18px; padding:13px 22px;
+  background:linear-gradient(180deg, #fff8dc 0%, #f7e9bd 38%, #eccb7d 72%, #dfa94d 100%); color:#063f3c;
+  border:1px solid rgba(255,255,255,.58); border-radius:12px; cursor:pointer; font-weight:bold; font-family:inherit; font-size:1.05rem;
+  box-shadow:0 12px 24px rgba(0,0,0,.32), 0 3px 8px rgba(0,0,0,.20), inset 0 1px 0 #fff; }
+.go-feel.pulse{ animation:feel-pulse .9s var(--feel-curve) 1; }
+@keyframes feel-pulse { 0%{ transform:scale(1); } 40%{ transform:scale(1.03); } 100%{ transform:scale(1); } }
+/* Pop-out card + scrim (G1: scrim click, Esc, close control all close) */
+.feel-scrim{ position:fixed; inset:0; background:rgba(2,35,33,.62); opacity:0; pointer-events:none; transition:opacity .35s var(--feel-curve); z-index:40; }
+.feel-scrim.open{ opacity:1; pointer-events:auto; }
+.feel-card{ position:fixed; left:50%; top:50%; width:min(520px, calc(100vw - 32px)); max-height:calc(100dvh - 48px); overflow:auto;
+  transform:translate(-50%,-46%) scale(.97); opacity:0; pointer-events:none; transition:transform .4s var(--feel-curve), opacity .4s var(--feel-curve);
+  z-index:41; background:linear-gradient(160deg, rgba(17,109,101,.97), rgba(3,45,43,.99) 58%, rgba(2,35,33,1));
+  border:1px solid rgba(255,244,214,.34); border-radius:18px; padding:24px 20px 20px; box-shadow:0 24px 48px rgba(0,0,0,.5); }
+.feel-card.open{ transform:translate(-50%,-50%) scale(1); opacity:1; pointer-events:auto; }
+.feel-close{ position:absolute; top:10px; right:10px; width:44px; height:44px; min-height:44px; border-radius:50%;
+  background:rgba(255,248,220,.14); color:#fff8dc; border:1px solid rgba(255,244,214,.4); font-size:1.15rem; line-height:1; cursor:pointer; padding:0; }
+.feel-card form{ margin-top:6px; }
+/* Reduced motion: CSS layer forces final states */
+@media (prefers-reduced-motion: reduce){
+  .hero h1, .hero .vol, .hero .lede, .trio img, .band .mini{ animation:none !important; }
+  .feel-reveal{ animation:none !important; opacity:1 !important; transform:none !important; transition:none !important; }
+  .feel-card, .feel-scrim{ transition:none !important; }
+  button, .dl, .samples img, .feel-row{ transition:none !important; }
+  .go-feel.pulse{ animation:none !important; }
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+    <div class="trio">
+      <img class="side" src="assets/sal.png" alt="Sal, the bodega owner">
+      <img class="face" src="assets/ray.png" alt="Ray Mendez, the star of Cleanish">
+      <img class="side" src="assets/t.png" alt="T, Ray's friend">
+    </div>
+    <div class="hero-main">
+    <h1>The Cleanish Quote Pack</h1>
+    <p class="vol">Vol. 1 — Lines Worth Keeping · free</p>
+    <p class="lede">Cleanish is an animated comedy about Ray Mendez — stories from inside addiction. Funny until it isn't. Every episode ends on one true line. <i>"Eight of my best lines made it into this pack. The honest ones too. Printable — put one where you'll see it."</i> — Ray</p>
+
+    <div><button type="button" class="go-feel" id="packOpen" aria-haspopup="dialog">Take the pack</button></div>
+
+    <div class="band">
+      <div class="mini">
+        <h3>Sal</h3><span class="role">The Ledger — keeps the real count</span>
+        <p class="intro">At the bodega, Sal keeps the count Ray would rather round in his own favor — and reads it flat.</p>
+      </div>
+      <div class="mini">
+        <h3>Ray Mendez</h3><span class="role">The Rationalizer — the lead</span>
+        <p class="intro">Ray has a system for everything, and an airtight explanation for why it should keep working.</p>
+      </div>
+      <div class="mini">
+        <h3>T</h3><span class="role">The Mirror — two years clean</span>
+        <p class="intro">T is living proof it can be done, and the friend Ray can't fool.</p>
+      </div>
+    </div>
+    </div>
+    </div>
+
+    <div class="samples">
+      <img src="assets/sample1.png" alt="Quote card: a line from Episode 1">
+      <img src="assets/sample2.png" alt="Quote card: a line from Episode 2">
+      <img src="assets/sample3.png" alt="Quote card: the Skit 11 line">
+    </div>
+
+    <form id="signup" action="https://docs.google.com/forms/d/e/1FAIpQLScHPDtfuyHvwHUYwn_pi76KEoI10xObUMup1r9cuWk-p68XKA/formResponse" method="POST" target="gf_sink" novalidate>
+      <label for="email">I'm Ray. This pack is free — where am I sending yours?</label>
+      <input type="email" id="email" name="entry.1006119460" placeholder="you@example.com" autocomplete="email" required>
+      <button type="submit" id="go">Take the pack</button>
+      <p class="fine">The deal, flat: your email gets the pack, and new volumes when they land. Nothing else goes on the list. — Sal</p>
+      <p id="err">That didn't go through — check the address and try once more.</p>
+    </form>
+    <iframe name="gf_sink" id="gf_sink" style="display:none" title="signup"></iframe>
+
+    <div id="done">
+      <div class="success-mark" aria-hidden="true">✓</div>
+      <p><b>You did the thing.</b> Most people just scroll past the thing. Here's your pack — new volumes land in your inbox as they come. — T</p>
+      <a class="dl" href="assets/pack.pdf" download>Take the pack (PDF)</a>
+    </div>
+
+    <div class="shelf">
+      <h2>The stuff that actually picks up.</h2>
+      <p class="shelf-frame"><b>Cleanish is a comedy, not counselors</b> — if you're struggling, these are the people who pick up. Free, and they answer. — Ray</p>
+
+      <div class="crisis">
+        <div class="crisis-entry">
+          <h3>988 Suicide and Crisis Lifeline</h3>
+          <a class="num" href="tel:988">Call or text 988</a>
+          <p>Free, confidential, 24/7 — for you, or for someone you're worried about.</p>
+        </div>
+        <div class="crisis-entry">
+          <h3>SAMHSA National Helpline</h3>
+          <a class="num" href="tel:18006624357">1-800-662-4357</a>
+          <p>Free, confidential, 24/7 treatment referrals and straight answers about getting help — in English and Spanish.</p>
+          <a class="site" href="https://www.samhsa.gov/find-help" target="_blank" rel="noopener">samhsa.gov/find-help</a>
+        </div>
+      </div>
+
+      <input type="checkbox" id="shelfmore" class="shelf-toggle">
+      <label class="shelf-open" for="shelfmore">More ways to find help — meetings, treatment, and finding it near you <span class="chev" aria-hidden="true">›</span></label>
+      <div class="shelf-rest">
+      <div class="locbox">
+        <h3>Find help near you</h3>
+        <p class="loc-sub">Meetings and treatment move around — so we don't keep a copy. Type where you are, and these open the live searches themselves: today's meetings, from the source.</p>
+        <form id="locform" novalidate>
+          <div class="loc-row">
+            <input type="text" id="loc" placeholder="City or ZIP — e.g. Honolulu, HI" autocomplete="off" aria-label="Your city or ZIP code">
+            <button type="submit">Show me</button>
+          </div>
+        </form>
+        <p class="loc-err" id="locerr">Type a city or ZIP first — that's what aims the search.</p>
+        <div class="loc-results" id="locresults">
+          <p class="loc-near" id="locnear"></p>
+          <a id="loc-smart" href="https://meetings.smartrecovery.org/meetings/" target="_blank" rel="noopener">
+            <b>SMART Recovery meetings</b>
+            <span class="carried">Your location rides along — tap, confirm it, and the live meetings near you come up.</span>
+          </a>
+          <a href="https://findtreatment.gov/" target="_blank" rel="noopener">
+            <b>FindTreatment.gov — treatment near you</b>
+            <span>Opens their live search — type it once there and it finds facilities around you, filterable to free and low-cost.</span>
+          </a>
+          <a href="https://www.aa.org/find-aa" target="_blank" rel="noopener">
+            <b>Alcoholics Anonymous — find A.A. near you</b>
+            <span>Opens AA's official page — type your town or ZIP once there and it routes you to meetings and local offices.</span>
+          </a>
+          <a href="https://na.org/meetingsearch/find-na/" target="_blank" rel="noopener">
+            <b>Narcotics Anonymous — meetings near you</b>
+            <span>Opens NA's live search — type it once there for your local NA community and its current meetings.</span>
+          </a>
+          <a href="https://na.org/meetingsearch/virtual-meeting-search/" target="_blank" rel="noopener">
+            <b>Narcotics Anonymous — virtual meetings</b>
+            <span>No location needed — NA's live list of online meetings.</span>
+          </a>
+        </div>
+        <p class="loc-privacy">Your location stays on your phone. It's never sent to us, never saved, and never added to the signup form — it only aims the official searches when you tap.</p>
+      </div>
+
+      <a class="res" href="https://findtreatment.gov/" target="_blank" rel="noopener">
+        <h3>FindTreatment.gov</h3>
+        <p>Look up treatment near you by ZIP — and filter for free or low-cost, because that part matters.</p>
+      </a>
+      <a class="res" href="https://www.aa.org/find-aa" target="_blank" rel="noopener">
+        <h3>Alcoholics Anonymous — find A.A. near you</h3>
+        <p>AA's official page routes you to meetings and local offices in your area. The rooms are pretty much everywhere.</p>
+      </a>
+      <a class="res" href="https://na.org/meetingsearch/" target="_blank" rel="noopener">
+        <h3>Narcotics Anonymous — meeting finder</h3>
+        <p>Find an NA meeting — in person or virtual, all over the world.</p>
+      </a>
+      <a class="res" href="https://smartrecovery.org/" target="_blank" rel="noopener">
+        <h3>SMART Recovery</h3>
+        <p>A science-based, secular path — meetings and tools, online and in person.</p>
+      </a>
+      <a class="res" href="https://findahelpline.com/" target="_blank" rel="noopener">
+        <h3>Find a Helpline — outside the US</h3>
+        <p>Not in the States? Free, confidential crisis lines, listed by country.</p>
+      </a>
+      </div>
+
+      <p class="mami">"You don't have to carry it alone, mijo." — Mami</p>
+    </div>
+
+    <footer>
+      <b>Cleanish.tv</b> — follow <b>@cleanish.tv</b> on Instagram<br>
+      New episodes every week · Funny until it isn't.
+    </footer>
+  </div>
+
+<script>
+var submitted = false;
+document.getElementById('signup').addEventListener('submit', function (e) {
+  var email = document.getElementById('email').value.trim();
+  var err = document.getElementById('err');
+  err.style.display = 'none';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { e.preventDefault(); err.style.display = 'block'; return; }
+  submitted = true;
+  var btn = document.getElementById('go');
+  btn.disabled = true; btn.textContent = 'Sending…';
+});
+document.getElementById('gf_sink').addEventListener('load', function () {
+  if (!submitted) return;
+  document.getElementById('signup').style.display = 'none';
+  document.getElementById('done').style.display = 'block';
+});
+document.getElementById('locform').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var loc = document.getElementById('loc').value.trim();
+  var err = document.getElementById('locerr');
+  var res = document.getElementById('locresults');
+  if (!loc) { err.style.display = 'block'; res.style.display = 'none'; return; }
+  err.style.display = 'none';
+  document.getElementById('loc-smart').href = 'https://meetings.smartrecovery.org/meetings/?prefill_location=' + encodeURIComponent(loc) + '&reset_search=true';
+  document.getElementById('locnear').textContent = 'Aimed at: ' + loc;
+  res.style.display = 'block';
+});
+</script>
+
+<div class="feel-scrim" id="packScrim"></div>
+<div class="feel-card" id="packCard" role="dialog" aria-modal="true" aria-label="Get the Cleanish Quote Pack" hidden>
+  <button type="button" class="feel-close" id="packClose" aria-label="Close">&times;</button>
+  <form id="signup-pop" action="https://docs.google.com/forms/d/e/1FAIpQLScHPDtfuyHvwHUYwn_pi76KEoI10xObUMup1r9cuWk-p68XKA/formResponse" method="POST" target="gf_sink_pop" novalidate>
+    <label for="email-pop">I'm Ray. This pack is free — where am I sending yours?</label>
+    <input type="email" id="email-pop" name="entry.1006119460" placeholder="you@example.com" autocomplete="email" required>
+    <button type="submit" id="go-pop">Take the pack</button>
+    <p class="fine">The deal, flat: your email gets the pack, and new volumes when they land. Nothing else goes on the list. — Sal</p>
+    <p id="err-pop" style="display:none">That didn't go through — check the address and try once more.</p>
+  </form>
+  <iframe name="gf_sink_pop" id="gf_sink_pop" style="display:none" title="signup"></iframe>
+  <div id="done-pop" style="display:none">
+    <p><b>You did the thing.</b> Most people just scroll past the thing. Here's your pack — new volumes land in your inbox as they come. — T</p>
+    <a class="dl" href="assets/pack.pdf" download>Take the pack (PDF)</a>
+  </div>
+</div>
+<script>
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Scroll reveals: IO one-shot fallback with identical states (skip entirely under reduced motion) */
+  var revealEls = document.querySelectorAll(".samples, .shelf, .crisis, footer");
+  revealEls.forEach(function(el){ el.classList.add("feel-reveal"); });
+  var supportsTimeline = CSS && CSS.supports && CSS.supports("animation-timeline: view()");
+  if (!reduced && !supportsTimeline && "IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.2 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add("in"); });
+  }
+  /* Pop-out: the form comes to the visitor. G1: scrim click, Esc, close control. */
+  var card = document.getElementById("packCard"), scrim = document.getElementById("packScrim"),
+      openBtn = document.getElementById("packOpen"), closeBtn = document.getElementById("packClose"), lastFocus = null;
+  function openCard(){ lastFocus = document.activeElement; card.hidden = false;
+    requestAnimationFrame(function(){ card.classList.add("open"); scrim.classList.add("open"); });
+    var inp = document.getElementById("email-pop"); if (inp) inp.focus({ preventScroll:true }); }
+  function closeCard(){ card.classList.remove("open"); scrim.classList.remove("open");
+    setTimeout(function(){ card.hidden = true; }, reduced ? 0 : 400);
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll:true }); }
+  openBtn.addEventListener("click", openCard);
+  closeBtn.addEventListener("click", closeCard);
+  scrim.addEventListener("click", closeCard);
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !card.hidden) closeCard(); });
+  /* Pop-out submit mirrors the in-page form's success swap */
+  var pform = document.getElementById("signup-pop"), psink = document.getElementById("gf_sink_pop"), ptried = false;
+  pform.addEventListener("submit", function(){ ptried = true; });
+  psink.addEventListener("load", function(){ if (!ptried) return;
+    pform.style.display = "none"; document.getElementById("done-pop").style.display = "block"; });
+  /* Self-demonstration on idle (>1.2s, once, cancelled by any input; JS reduced-motion gate) */
+  if (!reduced){
+    var idleTimer = setTimeout(function(){ openBtn.classList.add("pulse"); }, 1200);
+    ["pointerdown","keydown","scroll","touchstart"].forEach(function(evt){
+      window.addEventListener(evt, function(){ clearTimeout(idleTimer); openBtn.classList.remove("pulse"); }, { once:true, passive:true });
+    });
+  }
+})();
+</script>
+</body>
+</html>

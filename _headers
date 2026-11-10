@@ -1,0 +1,15 @@
+# Cleanish — response headers. PROPOSAL: this file takes effect only when a
+# future, separately authorized deploy publishes it. It consolidates the
+# two headers the live site already serves (Referrer-Policy and
+# X-Content-Type-Options — today applied outside this repository, values
+# unchanged) and adds X-Frame-Options.
+# HSTS is intentionally absent: deferred to the fleet-level HSTS
+# investigation. No CSP is set here; that review is separate.
+#
+# The /* rule matches every path this static site serves, so the same
+# three headers cover the HTML pages, the images, and the PDF.
+
+/*
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff

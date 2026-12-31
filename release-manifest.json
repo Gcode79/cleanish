@@ -1,0 +1,102 @@
+{
+  "version": "4.5.0",
+  "generatedAt": "2026-12-31",
+  "files": {
+    "index.html": {
+      "bytes": 37597,
+      "sha256": "37a6674dd30f6602d5904c4b4f4089f569e916a33bd513db920e42a896bf2ef0"
+    },
+    "thanks.html": {
+      "bytes": 4336,
+      "sha256": "27e8f24f57fbe679407559c0324bc7e189adba68862e21b1c5e05fbbbe43217a"
+    },
+    "_headers": {
+      "bytes": 587,
+      "sha256": "a9a936d3596a8f260ab0fecca2f338f55fbe965c8362578aceb9903a28d4a160"
+    },
+    "robots.txt": {
+      "bytes": 72,
+      "sha256": "0c6f1b2875fd6e280cedb90b8e4fbd7bae089749c0650fcd06ec3f16d011be27"
+    },
+    "sitemap.xml": {
+      "bytes": 403,
+      "sha256": "831e66942035d0edf0820f75aaf0d1913f6f869f7e16224559a346bb3f37649a"
+    },
+    "favicon.ico": {
+      "bytes": 8650,
+      "sha256": "7797ef48585a94ad714b7852a890946c8c531f486a3ecf3fb907b173f67a8335"
+    },
+    "favicon-32.png": {
+      "bytes": 2574,
+      "sha256": "e78010985dfad5c8851248acd21fdb4bdd8963a41c23dbc225e19b1ec647d51c"
+    },
+    "favicon-192.png": {
+      "bytes": 51174,
+      "sha256": "3a70958ac22be727fdfe166a44983a53d7865bfe27e3663e023fbd500cd2953f"
+    },
+    "apple-touch-icon.png": {
+      "bytes": 46186,
+      "sha256": "6e447b01f28932c37dde3d32c32e2607faada418f423e5f41edf9ce0c8829f2a"
+    },
+    "assets/site.js": {
+      "bytes": 7199,
+      "sha256": "8e0740835eb100aa4f5e88de73afa3d4f5772c580b4f74de4c19ab1ad3b1c80b"
+    },
+    "assets/bodega-meeting-motif.svg": {
+      "bytes": 4017,
+      "sha256": "a6ce37b5d5486578dc240cc556167f120591e37d52b82ae04f5561dd3db590f2"
+    },
+    "assets/pack.pdf": {
+      "bytes": 1181053,
+      "sha256": "62e333c4c0c7e70bc3fd4a6027cb36f7939eceb93d87b26209ebf73541546112"
+    },
+    "assets/ray.png": {
+      "bytes": 924022,
+      "sha256": "09f7cefa04b5a85574e1299b4de7ed938e8736b8e3a58c882923618bf8eb6bdc"
+    },
+    "assets/sal.png": {
+      "bytes": 1914853,
+      "sha256": "4c5f965f5308b5ea1088a72899b687ec223560dc771ec2630631374a5f7c0e5e"
+    },
+    "assets/t.png": {
+      "bytes": 1168577,
+      "sha256": "2d729585df8156fac748af4c9bbf1f1d9a64fa16298e0508c64c4ddea4dd6407"
+    },
+    "assets/sample1.png": {
+      "bytes": 1004426,
+      "sha256": "d00374c3556883a459630671e90c0a403b697eb14a8bf35ce6ace80ba8419c25"
+    },
+    "assets/sample2.png": {
+      "bytes": 967137,
+      "sha256": "6f773aa67b57918ac1a0413df0135bb2b8de89e055bad5efbb9d0d2b67ac0d93"
+    },
+    "assets/sample3.png": {
+      "bytes": 986256,
+      "sha256": "b6109df995d512628585509c4f9b5314a604227e5015e2c547ef6d961b9d83db"
+    },
+    "assets/ray.webp": {
+      "bytes": 59742,
+      "sha256": "366445f12f04026da5475678ecf1e826f6d141abf9b404df74421b4919064a07"
+    },
+    "assets/sal.webp": {
+      "bytes": 25366,
+      "sha256": "6f3b8acf95e987a10b8d9b518b0aedbfe6191870a0d8db6e87d0d39492bd883f"
+    },
+    "assets/t.webp": {
+      "bytes": 11928,
+      "sha256": "7e6300f1973b60316d97f437e1362a09bff8d9be38d82f3b3506f929278e6d23"
+    },
+    "assets/sample1.webp": {
+      "bytes": 29996,
+      "sha256": "6d7d25b6379b796ef6b7908cf3db19b4ebb838c8f2b4a12a95925bca5a6fefe0"
+    },
+    "assets/sample2.webp": {
+      "bytes": 17774,
+      "sha256": "3746eb017b790e156196960914d6202486997c8319faddfac807ffc91bf59b36"
+    },
+    "assets/sample3.webp": {
+      "bytes": 22614,
+      "sha256": "ed0815a0bc1e89b721268a3b2bbf689e2d6d24e217045e00ef4721b87f2c1eb2"
+    }
+  }
+}

@@ -10,6 +10,22 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#033f3d">
 <meta name="description" content="The best lines from Cleanish — an animated recovery comedy — as a free printable quote pack. Funny until it isn't.">
+<link rel="canonical" href="https://cleanish.pages.dev/">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cleanish.tv">
+<meta property="og:url" content="https://cleanish.pages.dev/">
+<meta property="og:title" content="The Cleanish Quote Pack — Vol. 1, free">
+<meta property="og:description" content="The best lines from Cleanish — an animated recovery comedy — as a free printable quote pack. Funny until it isn't.">
+<meta property="og:image" content="https://cleanish.pages.dev/assets/ray.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Cleanish Quote Pack — Vol. 1, free">
+<meta name="twitter:description" content="The best lines from Cleanish — an animated recovery comedy — as a free printable quote pack. Funny until it isn't.">
+<meta name="twitter:image" content="https://cleanish.pages.dev/assets/ray.png">
+<!-- Single source of truth for the Google Form endpoint; override with window.CLEANISH_FORM_ACTION for local test signups. -->
+<meta name="cleanish-form-endpoint" content="https://docs.google.com/forms/d/e/1FAIpQLScHPDtfuyHvwHUYwn_pi76KEoI10xObUMup1r9cuWk-p68XKA/formResponse">
 <style>
   :root {
     --green:#033f3d; --green2:#0a5a55; --green-deep:#022927; --cream:#f5f0e1; --cream-bright:#fffaf0;
@@ -46,6 +62,7 @@
     background:var(--green2); filter:saturate(1.03) contrast(1.02);
   }
   .trio { display:flex; align-items:center; justify-content:center; gap:15px; }
+  .trio picture { display:block; flex:0 0 auto; }
   .trio .side {
     width:106px; height:106px; object-fit:cover; border-radius:50%; flex:0 0 auto;
     border:3px solid var(--gold); outline:1px solid rgba(255,250,240,.34); outline-offset:-6px;
@@ -86,15 +103,16 @@
     background:linear-gradient(90deg, transparent, rgba(242,197,114,.72), transparent);
     box-shadow:0 2px 9px rgba(233,161,59,.35);
   }
+  .samples picture { display:block; flex:0 0 auto; width:31%; }
   .samples img {
-    width:31%; border-radius:13px; display:block;
+    width:100%; height:auto; border-radius:13px; display:block;
     border:1px solid rgba(255,233,176,.78);
     box-shadow:0 15px 28px rgba(0,0,0,.46), 0 3px 8px rgba(0,0,0,.30), 0 0 0 1px rgba(0,0,0,.22);
     background:var(--green2); filter:saturate(1.04) contrast(1.02);
   }
-  .samples img:nth-child(1) { transform:rotate(-2deg) translateY(6px); }
-  .samples img:nth-child(2) { transform:translateY(-3px) scale(1.025); border-color:var(--gold-pale); box-shadow:0 19px 34px rgba(0,0,0,.50), 0 0 22px rgba(242,197,114,.24), 0 0 0 1px rgba(0,0,0,.22); }
-  .samples img:nth-child(3) { transform:rotate(2deg) translateY(6px); }
+  .samples picture:nth-child(1) img { transform:rotate(-2deg) translateY(6px); }
+  .samples picture:nth-child(2) img { transform:translateY(-3px) scale(1.025); border-color:var(--gold-pale); box-shadow:0 19px 34px rgba(0,0,0,.50), 0 0 22px rgba(242,197,114,.24), 0 0 0 1px rgba(0,0,0,.22); }
+  .samples picture:nth-child(3) img { transform:rotate(2deg) translateY(6px); }
   .band {
     margin:0 auto 40px; text-align:left; padding:8px 16px; position:relative;
     background:linear-gradient(145deg, rgba(17,105,97,.76), rgba(3,47,45,.82) 58%, rgba(255,255,255,.035));
@@ -130,7 +148,7 @@
   }
   input[type=email]::placeholder { color:#71807a; opacity:1; }
   input[type=email]:focus { outline:none; border-color:var(--amber); box-shadow:0 0 0 4px rgba(233,161,59,.30), inset 0 2px 5px rgba(0,0,0,.09), 0 6px 14px rgba(0,0,0,.16); }
-  button, #done a.dl {
+  button, .dl {
     background:linear-gradient(180deg, #fff8dc 0%, #f7e9bd 38%, #eccb7d 72%, #dfa94d 100%); color:#063f3c;
     border:1px solid rgba(255,255,255,.58); border-radius:12px; cursor:pointer;
     box-shadow:0 12px 24px rgba(0,0,0,.32), 0 3px 8px rgba(0,0,0,.20), inset 0 1px 0 #fff, inset 0 -2px 0 rgba(122,74,10,.22);
@@ -145,33 +163,39 @@
     background:linear-gradient(105deg, transparent 32%, rgba(255,255,255,.38) 48%, transparent 64%);
     transform:translateX(-125%); transition:transform .45s ease; pointer-events:none;
   }
-  button:hover, #done a.dl:hover { filter:brightness(1.035); transform:translateY(-1px); box-shadow:0 16px 30px rgba(0,0,0,.36), 0 0 20px rgba(242,197,114,.30), inset 0 1px 0 #fff, inset 0 -2px 0 rgba(122,74,10,.20); }
+  button:hover, .dl:hover { filter:brightness(1.035); transform:translateY(-1px); box-shadow:0 16px 30px rgba(0,0,0,.36), 0 0 20px rgba(242,197,114,.30), inset 0 1px 0 #fff, inset 0 -2px 0 rgba(122,74,10,.20); }
   button:hover::after { transform:translateX(125%); }
-  button:active, #done a.dl:active { transform:translateY(1px); box-shadow:0 5px 12px rgba(0,0,0,.32), inset 0 1px 0 #fff; }
+  button:active, .dl:active { transform:translateY(1px); box-shadow:0 5px 12px rgba(0,0,0,.32), inset 0 1px 0 #fff; }
   button:disabled { opacity:.78; cursor:default; transform:none; }
-  button:focus-visible, #done a.dl:focus-visible { outline:3px solid rgba(242,197,114,.88); outline-offset:3px; }
+  button:focus-visible, .dl:focus-visible { outline:3px solid rgba(242,197,114,.88); outline-offset:3px; }
   .fine {
     color:#e7dfc9; font-size:.9rem; line-height:1.5; margin-top:14px; padding:11px 12px; text-align:left;
     background:rgba(0,0,0,.17); border-left:3px solid rgba(242,197,114,.76); border-radius:0 9px 9px 0;
     box-shadow:inset 0 1px 0 rgba(255,250,240,.07); position:relative; z-index:1;
   }
-  #done { display:none; }
-  #done .success-mark {
+  #done, #done-pop { display:none; }
+  #done:not([hidden]), #done-pop:not([hidden]) { display:block; }
+  #done-pop { padding:8px 2px 4px; }
+  .success-mark {
     width:44px; height:44px; margin:1px auto 13px; display:grid; place-items:center; border-radius:50%;
     background:radial-gradient(circle at 32% 26%, #fff8dc, #f2c572 58%, #dfa94d); color:#063f3c;
     font-family:Arial,sans-serif; font-size:1.35rem; font-weight:800; line-height:1;
     border:1px solid rgba(255,255,255,.62); box-shadow:0 10px 22px rgba(0,0,0,.30), 0 0 20px rgba(242,197,114,.28), inset 0 1px 0 #fff;
   }
-  #done p { max-width:43ch; margin:0 auto; line-height:1.58; color:#f8f3e3; }
-  #done p b { color:var(--cream-bright); }
-  #done a.dl {
+  #done p, #done-pop p { max-width:43ch; margin:0 auto; line-height:1.58; color:#f8f3e3; }
+  #done p b, #done-pop p b { color:var(--cream-bright); }
+  .dl {
     display:inline-flex; align-items:center; justify-content:center; min-height:52px; margin-top:16px; padding:13px 22px;
     font-weight:bold; text-decoration:none;
   }
-  #err {
+  #done .dl-alt, #done-pop .dl-alt { margin-top:12px; font-size:.86rem; }
+  .dl-alt a { color:var(--gold-pale); }
+  .form-err {
     display:none; color:#ffd0c2; margin-top:12px; font-size:.94rem; line-height:1.4; padding:10px 12px;
     background:rgba(120,30,20,.24); border:1px solid rgba(255,180,162,.26); border-radius:9px; position:relative; z-index:1;
   }
+  .form-err:not([hidden]) { display:block; }
+  .form-err a { color:var(--gold-pale); text-decoration:underline; }
   .shelf { margin:44px auto 0; text-align:center; }
   .shelf h2 {
     font-size:1.46rem; line-height:1.2; color:var(--cream-bright); letter-spacing:.2px; margin-bottom:8px;
@@ -227,6 +251,7 @@
   }
   .shelf-open .chev { color:var(--gold); font-size:1.35rem; line-height:1; display:inline-block; transform:rotate(90deg); transition:transform .2s ease; }
   .shelf-toggle:checked ~ .shelf-open .chev { transform:rotate(-90deg); }
+  .shelf-toggle:focus-visible ~ .shelf-open { outline:3px solid #dfa94d; outline-offset:3px; }
   .shelf-rest { display:none; }
   .shelf-toggle:checked ~ .shelf-rest { display:block; }
   .locbox {
@@ -258,6 +283,7 @@
   .loc-results a b { color:var(--cream-bright); font-size:1rem; display:block; line-height:1.3; }
   .loc-results a span { color:#d9e2d2; font-size:.88rem; line-height:1.45; display:block; margin-top:2px; }
   .loc-results a .carried { color:var(--gold); font-style:italic; }
+  .loc-results .loc-sep { color:#d9e2d2; font-size:.9rem; line-height:1.45; margin:14px 0 10px; }
   footer { margin-top:44px; color:#bfd0c4; font-size:.91rem; line-height:1.58; letter-spacing:.12px; padding:25px 8px 0; position:relative; }
   footer::before {
     content:""; position:absolute; top:0; left:6%; right:6%; height:12px;
@@ -287,13 +313,13 @@
       justify-content:flex-start; margin-bottom:28px; padding:13px 10px 15px;
     }
     .samples::-webkit-scrollbar { display:none; }
-    .samples img { flex:0 0 47%; width:47%; transform:none; scroll-snap-align:center; }
+    .samples picture { flex:0 0 47%; width:47%; scroll-snap-align:center; }
+    .samples picture img { transform:none; }
     .trio .face { width:128px; height:128px; }
     .trio .side { width:78px; height:78px; }
     h1 { margin-top:20px; }
     .band .mini { padding:8px 2px; }
     .wrap { padding-top:28px; }
-    .samples img:nth-child(1), .samples img:nth-child(2), .samples img:nth-child(3) { transform:none; }
     .shelf { margin-top:32px; }
     footer { margin-top:30px; }
     .wrap { padding-bottom:44px; }
@@ -320,9 +346,11 @@
     .shelf-rest .res { margin-bottom:0; }
   }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition:none !important; }
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+    .feel-reveal { opacity:1 !important; transform:none !important; }
   }
 </style>
+<!-- Umami page-view analytics; allowlisted by CSP in _headers. See README for ownership note. -->
 <script defer src="https://umami-jet-alpha.vercel.app/script.js" data-website-id="35b9980f-2460-46f8-9492-f55b7ac2b0f4"></script>
 
 <style id="feeling-layer">
@@ -336,7 +364,7 @@
 .hero .vol{ animation:feel-rise 1s var(--feel-curve) .12s both; }
 .hero .lede{ animation:feel-rise 1s var(--feel-curve) .24s both; }
 .trio img{ animation:feel-rise 1s var(--feel-curve) both; }
-.trio img:nth-child(1){ animation-delay:.08s; } .trio img:nth-child(2){ animation-delay:.16s; } .trio img:nth-child(3){ animation-delay:.24s; }
+.trio picture:nth-child(1) img{ animation-delay:.08s; } .trio picture:nth-child(2) img{ animation-delay:.16s; } .trio picture:nth-child(3) img{ animation-delay:.24s; }
 .band .mini{ animation:feel-rise 1s var(--feel-curve) both; }
 .band .mini:nth-child(1){ animation-delay:.38s; } .band .mini:nth-child(2){ animation-delay:.46s; } .band .mini:nth-child(3){ animation-delay:.54s; }
 /* Scroll-conducted reveals: rise 24px from 30% opacity, tied to scroll where supported */
@@ -345,11 +373,12 @@
   @keyframes feel-scroll { from { opacity:.3; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
 }
 @supports not (animation-timeline: view()){
-  .feel-reveal{ opacity:.3; transform:translateY(24px); }
-  .feel-reveal.in{ opacity:1; transform:translateY(0); transition:opacity .4s var(--feel-curve), transform .4s var(--feel-curve); }
+  /* Only the JS IntersectionObserver path adds .js-reveal, so a JS failure can never leave content dimmed. */
+  .feel-reveal.js-reveal{ opacity:.3; transform:translateY(24px); }
+  .feel-reveal.js-reveal.in{ opacity:1; transform:translateY(0); transition:opacity .4s var(--feel-curve), transform .4s var(--feel-curve); }
 }
 /* Tactile answers + designed focus */
-button, .dl, .samples img, .feel-row{ transition:transform .32s var(--feel-curve), box-shadow .32s var(--feel-curve); }
+button, .dl, .samples img{ transition:transform .32s var(--feel-curve), box-shadow .32s var(--feel-curve); }
 button:hover, .dl:hover{ transform:translateY(-2px); }
 .samples img:hover{ transform:translateY(-2px); }
 :focus-visible{ outline:3px solid #dfa94d; outline-offset:3px; border-radius:6px; }
@@ -371,30 +400,32 @@ button:hover, .dl:hover{ transform:translateY(-2px); }
 .feel-close{ position:absolute; top:10px; right:10px; width:44px; height:44px; min-height:44px; border-radius:50%;
   background:rgba(255,248,220,.14); color:#fff8dc; border:1px solid rgba(255,244,214,.4); font-size:1.15rem; line-height:1; cursor:pointer; padding:0; }
 .feel-card form{ margin-top:6px; }
-/* Reduced motion: CSS layer forces final states */
-@media (prefers-reduced-motion: reduce){
-  .hero h1, .hero .vol, .hero .lede, .trio img, .band .mini{ animation:none !important; }
-  .feel-reveal{ animation:none !important; opacity:1 !important; transform:none !important; transition:none !important; }
-  .feel-card, .feel-scrim{ transition:none !important; }
-  button, .dl, .samples img, .feel-row{ transition:none !important; }
-  .go-feel.pulse{ animation:none !important; }
-}
+/* Reduced motion is enforced globally in the base stylesheet above. */
 </style>
 </head>
 <body>
   <div class="wrap">
     <div class="hero">
     <div class="trio">
-      <img class="side" src="assets/sal.png" alt="Sal, the bodega owner">
-      <img class="face" src="assets/ray.png" alt="Ray Mendez, the star of Cleanish">
-      <img class="side" src="assets/t.png" alt="T, Ray's friend">
+      <picture>
+        <source srcset="assets/sal.webp" type="image/webp">
+        <img class="side" src="assets/sal.png" width="1600" height="1600" alt="Sal, the bodega owner" loading="lazy" decoding="async">
+      </picture>
+      <picture>
+        <source srcset="assets/ray.webp" type="image/webp">
+        <img class="face" src="assets/ray.png" width="1080" height="1080" alt="Ray Mendez, the star of Cleanish" fetchpriority="high" decoding="async">
+      </picture>
+      <picture>
+        <source srcset="assets/t.webp" type="image/webp">
+        <img class="side" src="assets/t.png" width="1600" height="1600" alt="T, Ray's friend" loading="lazy" decoding="async">
+      </picture>
     </div>
     <div class="hero-main">
     <h1>The Cleanish Quote Pack</h1>
     <p class="vol">Vol. 1 — Lines Worth Keeping · free</p>
     <p class="lede">Cleanish is an animated comedy about Ray Mendez — stories from inside addiction. Funny until it isn't. Every episode ends on one true line. <i>"Eight of my best lines made it into this pack. The honest ones too. Printable — put one where you'll see it."</i> — Ray</p>
 
-    <div><button type="button" class="go-feel" id="packOpen" aria-haspopup="dialog">Take the pack</button></div>
+    <div><button type="button" class="go-feel" id="packOpen" aria-haspopup="dialog" aria-expanded="false" aria-controls="packCard">Take the pack</button></div>
 
     <div class="band">
       <div class="mini">
@@ -414,24 +445,34 @@ button:hover, .dl:hover{ transform:translateY(-2px); }
     </div>
 
     <div class="samples">
-      <img src="assets/sample1.png" alt="Quote card: a line from Episode 1">
-      <img src="assets/sample2.png" alt="Quote card: a line from Episode 2">
-      <img src="assets/sample3.png" alt="Quote card: the Skit 11 line">
+      <picture>
+        <source srcset="assets/sample1.webp" type="image/webp">
+        <img src="assets/sample1.png" width="1080" height="1920" alt="Quote card: &ldquo;Traffic was crazy. You ever try to catch the crosstown when the crosstown don't wanna be caught?&rdquo;" loading="lazy" decoding="async">
+      </picture>
+      <picture>
+        <source srcset="assets/sample2.webp" type="image/webp">
+        <img src="assets/sample2.png" width="1080" height="1920" alt="Quote card: &ldquo;And this one's... the other money.&rdquo;" loading="lazy" decoding="async">
+      </picture>
+      <picture>
+        <source srcset="assets/sample3.webp" type="image/webp">
+        <img src="assets/sample3.png" width="1080" height="1920" alt="Quote card: &ldquo;You can love somebody and still lock your medicine cabinet.&rdquo;" loading="lazy" decoding="async">
+      </picture>
     </div>
 
-    <form id="signup" action="https://docs.google.com/forms/d/e/1FAIpQLScHPDtfuyHvwHUYwn_pi76KEoI10xObUMup1r9cuWk-p68XKA/formResponse" method="POST" target="gf_sink" novalidate>
-      <label for="email">I'm Ray. This pack is free — where am I sending yours?</label>
+    <form id="signup" method="POST" target="gf_sink" novalidate>
+      <label for="email">I'm Ray. This pack is free — leave your email and take it right here:</label>
       <input type="email" id="email" name="entry.1006119460" placeholder="you@example.com" autocomplete="email" required>
       <button type="submit" id="go">Take the pack</button>
-      <p class="fine">The deal, flat: your email gets the pack, and new volumes when they land. Nothing else goes on the list. — Sal</p>
-      <p id="err">That didn't go through — check the address and try once more.</p>
+      <p class="fine">The deal, flat: your email joins the Cleanish list, the pack downloads right here, and nothing else goes on the list. — Sal</p>
+      <p id="err" class="form-err" hidden><span class="err-msg">That didn't go through — check the address and try once more.</span> <a href="assets/pack.pdf" download>Take the pack anyway (PDF)</a></p>
     </form>
-    <iframe name="gf_sink" id="gf_sink" style="display:none" title="signup"></iframe>
+    <iframe name="gf_sink" id="gf_sink" style="display:none" title="signup response"></iframe>
 
-    <div id="done">
+    <div id="done" hidden>
       <div class="success-mark" aria-hidden="true">✓</div>
-      <p><b>You did the thing.</b> Most people just scroll past the thing. Here's your pack — new volumes land in your inbox as they come. — T</p>
+      <p><b>You did the thing.</b> Most people just scroll past the thing. Here's your pack — download it below. — T</p>
       <a class="dl" href="assets/pack.pdf" download>Take the pack (PDF)</a>
+      <p class="dl-alt"><a href="thanks.html">Open the standalone thanks page</a></p>
     </div>
 
     <div class="shelf">
@@ -469,8 +510,9 @@ button:hover, .dl:hover{ transform:translateY(-2px); }
           <p class="loc-near" id="locnear"></p>
           <a id="loc-smart" href="https://meetings.smartrecovery.org/meetings/" target="_blank" rel="noopener">
             <b>SMART Recovery meetings</b>
-            <span class="carried">Your location rides along — tap, confirm it, and the live meetings near you come up.</span>
+            <span class="carried">This link alone carries what you typed to SMART Recovery — tap, confirm it, and the live meetings near you come up.</span>
           </a>
+          <p class="loc-sep">Or open one of these and type your location there — we don't send it to them:</p>
           <a href="https://findtreatment.gov/" target="_blank" rel="noopener">
             <b>FindTreatment.gov — treatment near you</b>
             <span>Opens their live search — type it once there and it finds facilities around you, filterable to free and low-cost.</span>
@@ -488,7 +530,7 @@ button:hover, .dl:hover{ transform:translateY(-2px); }
             <span>No location needed — NA's live list of online meetings.</span>
           </a>
         </div>
-        <p class="loc-privacy">Your location stays on your phone. It's never sent to us, never saved, and never added to the signup form — it only aims the official searches when you tap.</p>
+        <p class="loc-privacy">Your location stays on your phone until you tap the SMART Recovery link above — that link alone sends what you typed to SMART Recovery. We never send it to ourselves, save it, or add it to the signup form. The other links open without it.</p>
       </div>
 
       <a class="res" href="https://findtreatment.gov/" target="_blank" rel="noopener">
@@ -518,96 +560,29 @@ button:hover, .dl:hover{ transform:translateY(-2px); }
 
     <footer>
       <b>Cleanish.tv</b> — follow <b>@cleanish.tv</b> on Instagram<br>
-      New episodes every week · Funny until it isn't.
+      New episodes every week · Funny until it isn't.<br>
+      <span style="font-size:.84rem">Anonymous page-view analytics (Umami) · no location or health data collected.</span>
     </footer>
   </div>
-
-<script>
-var submitted = false;
-document.getElementById('signup').addEventListener('submit', function (e) {
-  var email = document.getElementById('email').value.trim();
-  var err = document.getElementById('err');
-  err.style.display = 'none';
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { e.preventDefault(); err.style.display = 'block'; return; }
-  submitted = true;
-  var btn = document.getElementById('go');
-  btn.disabled = true; btn.textContent = 'Sending…';
-});
-document.getElementById('gf_sink').addEventListener('load', function () {
-  if (!submitted) return;
-  document.getElementById('signup').style.display = 'none';
-  document.getElementById('done').style.display = 'block';
-});
-document.getElementById('locform').addEventListener('submit', function (e) {
-  e.preventDefault();
-  var loc = document.getElementById('loc').value.trim();
-  var err = document.getElementById('locerr');
-  var res = document.getElementById('locresults');
-  if (!loc) { err.style.display = 'block'; res.style.display = 'none'; return; }
-  err.style.display = 'none';
-  document.getElementById('loc-smart').href = 'https://meetings.smartrecovery.org/meetings/?prefill_location=' + encodeURIComponent(loc) + '&reset_search=true';
-  document.getElementById('locnear').textContent = 'Aimed at: ' + loc;
-  res.style.display = 'block';
-});
-</script>
 
 <div class="feel-scrim" id="packScrim"></div>
 <div class="feel-card" id="packCard" role="dialog" aria-modal="true" aria-label="Get the Cleanish Quote Pack" hidden>
   <button type="button" class="feel-close" id="packClose" aria-label="Close">&times;</button>
-  <form id="signup-pop" action="https://docs.google.com/forms/d/e/1FAIpQLScHPDtfuyHvwHUYwn_pi76KEoI10xObUMup1r9cuWk-p68XKA/formResponse" method="POST" target="gf_sink_pop" novalidate>
-    <label for="email-pop">I'm Ray. This pack is free — where am I sending yours?</label>
+  <form id="signup-pop" method="POST" target="gf_sink_pop" novalidate>
+    <label for="email-pop">I'm Ray. This pack is free — leave your email and take it right here:</label>
     <input type="email" id="email-pop" name="entry.1006119460" placeholder="you@example.com" autocomplete="email" required>
     <button type="submit" id="go-pop">Take the pack</button>
-    <p class="fine">The deal, flat: your email gets the pack, and new volumes when they land. Nothing else goes on the list. — Sal</p>
-    <p id="err-pop" style="display:none">That didn't go through — check the address and try once more.</p>
+    <p class="fine">The deal, flat: your email joins the Cleanish list, the pack downloads right here, and nothing else goes on the list. — Sal</p>
+    <p id="err-pop" class="form-err" hidden><span class="err-msg">That didn't go through — check the address and try once more.</span> <a href="assets/pack.pdf" download>Take the pack anyway (PDF)</a></p>
   </form>
-  <iframe name="gf_sink_pop" id="gf_sink_pop" style="display:none" title="signup"></iframe>
-  <div id="done-pop" style="display:none">
-    <p><b>You did the thing.</b> Most people just scroll past the thing. Here's your pack — new volumes land in your inbox as they come. — T</p>
+  <iframe name="gf_sink_pop" id="gf_sink_pop" style="display:none" title="signup response"></iframe>
+  <div id="done-pop" hidden>
+    <div class="success-mark" aria-hidden="true">✓</div>
+    <p><b>You did the thing.</b> Most people just scroll past the thing. Here's your pack — download it below. — T</p>
     <a class="dl" href="assets/pack.pdf" download>Take the pack (PDF)</a>
+    <p class="dl-alt"><a href="thanks.html">Open the standalone thanks page</a></p>
   </div>
 </div>
-<script>
-(function(){
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  /* Scroll reveals: IO one-shot fallback with identical states (skip entirely under reduced motion) */
-  var revealEls = document.querySelectorAll(".samples, .shelf, .crisis, footer");
-  revealEls.forEach(function(el){ el.classList.add("feel-reveal"); });
-  var supportsTimeline = CSS && CSS.supports && CSS.supports("animation-timeline: view()");
-  if (!reduced && !supportsTimeline && "IntersectionObserver" in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } });
-    }, { threshold: 0.2 });
-    revealEls.forEach(function(el){ io.observe(el); });
-  } else {
-    revealEls.forEach(function(el){ el.classList.add("in"); });
-  }
-  /* Pop-out: the form comes to the visitor. G1: scrim click, Esc, close control. */
-  var card = document.getElementById("packCard"), scrim = document.getElementById("packScrim"),
-      openBtn = document.getElementById("packOpen"), closeBtn = document.getElementById("packClose"), lastFocus = null;
-  function openCard(){ lastFocus = document.activeElement; card.hidden = false;
-    requestAnimationFrame(function(){ card.classList.add("open"); scrim.classList.add("open"); });
-    var inp = document.getElementById("email-pop"); if (inp) inp.focus({ preventScroll:true }); }
-  function closeCard(){ card.classList.remove("open"); scrim.classList.remove("open");
-    setTimeout(function(){ card.hidden = true; }, reduced ? 0 : 400);
-    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll:true }); }
-  openBtn.addEventListener("click", openCard);
-  closeBtn.addEventListener("click", closeCard);
-  scrim.addEventListener("click", closeCard);
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !card.hidden) closeCard(); });
-  /* Pop-out submit mirrors the in-page form's success swap */
-  var pform = document.getElementById("signup-pop"), psink = document.getElementById("gf_sink_pop"), ptried = false;
-  pform.addEventListener("submit", function(){ ptried = true; });
-  psink.addEventListener("load", function(){ if (!ptried) return;
-    pform.style.display = "none"; document.getElementById("done-pop").style.display = "block"; });
-  /* Self-demonstration on idle (>1.2s, once, cancelled by any input; JS reduced-motion gate) */
-  if (!reduced){
-    var idleTimer = setTimeout(function(){ openBtn.classList.add("pulse"); }, 1200);
-    ["pointerdown","keydown","scroll","touchstart"].forEach(function(evt){
-      window.addEventListener(evt, function(){ clearTimeout(idleTimer); openBtn.classList.remove("pulse"); }, { once:true, passive:true });
-    });
-  }
-})();
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>

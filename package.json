@@ -1,0 +1,18 @@
+{
+  "name": "cleanish-site",
+  "version": "4.5.0",
+  "private": true,
+  "description": "Static source and test harness for cleanish.pages.dev",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "audit": "npm audit",
+    "manifest": "node scripts/release-manifest.js",
+    "manifest:check": "node scripts/release-manifest.js --check",
+    "stage": "node scripts/stage.js",
+    "generate:webp": "node scripts/generate-webp.js"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0",
+    "sharp": "^0.35.6"
+  }
+}

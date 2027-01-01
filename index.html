@@ -115,6 +115,10 @@
   .samples picture:nth-child(1) img { transform:rotate(-2deg) translateY(6px); }
   .samples picture:nth-child(2) img { transform:translateY(-3px) scale(1.025); border-color:var(--gold-pale); box-shadow:0 19px 34px rgba(0,0,0,.50), 0 0 22px rgba(242,197,114,.24), 0 0 0 1px rgba(0,0,0,.22); }
   .samples picture:nth-child(3) img { transform:rotate(2deg) translateY(6px); }
+  .sr-only {
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+    clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
   .band {
     margin:0 auto 40px; text-align:left; padding:8px 16px; position:relative;
     background:linear-gradient(145deg, rgba(17,105,97,.76), rgba(3,47,45,.82) 58%, rgba(255,255,255,.035));
@@ -423,6 +427,7 @@ button:hover, .dl:hover{ transform:translateY(-2px); }
 
     <div><button type="button" class="go-feel" id="packOpen" aria-haspopup="dialog" aria-expanded="false" aria-controls="packCard">Take the pack</button></div>
 
+    <h2 class="sr-only">The cast</h2>
     <div class="band">
       <div class="mini">
         <h3>Sal</h3><span class="role">The Ledger — keeps the real count</span>

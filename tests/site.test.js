@@ -257,6 +257,12 @@ test('accessibility: landmarks, live regions, described inputs, placeholder cont
   equalAttrs(document.getElementById('loc'), { 'aria-describedby': 'locerr' });
   equalAttrs(document.getElementById('locresults'), { 'aria-live': 'polite' });
 
+  const headings = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')].map(h => Number(h.tagName[1]));
+  for (let i = 1; i < headings.length; i++) {
+    assert.ok(headings[i] <= headings[i - 1] + 1, `Heading level skip: ${headings[i - 1]} -> ${headings[i]}`);
+  }
+  assert.equal(document.querySelector('.sr-only').textContent.trim(), 'The cast');
+
   const css = read('index.html');
   assert.match(css, /input\[type=email\]::placeholder \{ color:#55635e;/);
   assert.match(css, /\.locbox input\[type=text\]::placeholder \{ color:#55635e;/);

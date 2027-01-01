@@ -10,7 +10,7 @@ Status (as of 2026-12-31): LIVE. At the 2026-11-06 status check, Season 1 — se
 
 ## The offer
 
-- **The Cleanish Quote Pack, Vol. 1 — "Lines Worth Keeping."** A free, printable 10-page PDF (1,181,053 bytes) of the show's true lines, offered on the page in Ray's voice: "I'm Ray. This pack is free — leave your email and take it right here:"
+- **The Cleanish Quote Pack, Vol. 1 — "Lines Worth Keeping."** A free, printable 10-page PDF (38,073 bytes) of the show's true lines, offered on the page in Ray's voice: "I'm Ray. This pack is free — leave your email and take it right here:"
 - **Terms, as stated on the page itself:** "The deal, flat: your email joins the Cleanish list, the pack downloads right here, and nothing else goes on the list. — Sal" One email address in exchange for the pack; no other use. The page makes no promise of future emails.
 - **Price:** $0. There are no plans, tiers, or paid products on this site — none, because the pack is a free audience magnet, not a product.
 - **Source of truth for the offer:** the live page copy at https://cleanish.pages.dev and the pack file itself (`assets/pack.pdf`). If this README and the live page ever disagree, the live page governs.
@@ -27,7 +27,7 @@ Status (as of 2026-12-31): LIVE. At the 2026-11-06 status check, Season 1 — se
 
 A static site: hand-written HTML with inline CSS, one external JavaScript file (`assets/site.js`), plus static assets. No framework, no build step, no server code, no database. The 24 files below are the **complete deployable bundle** — every file with its exact size — and match `release-manifest.json` (SHA-256 hashes) byte-for-byte:
 
-- `index.html` (37,877 bytes) — the page: offer, cast, samples, resources shelf, near-you routing, both signup forms, thanks state.
+- `index.html` (38,073 bytes) — the page: offer, cast, samples, resources shelf, near-you routing, both signup forms, thanks state.
 - `thanks.html` (4,497 bytes) — the standalone thanks page used as a fallback link from both thanks states.
 - `assets/site.js` (7,868 bytes) — shared form validation/submission, location routing, modal behavior, scroll reveals.
 - `_headers` (657 bytes) — Cloudflare Pages security headers and CSP.

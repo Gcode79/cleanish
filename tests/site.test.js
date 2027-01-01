@@ -10,15 +10,22 @@ const { DEPLOYABLES } = require('../scripts/deployables');
 const root = path.resolve(__dirname, '..');
 const read = rel => fs.readFileSync(path.join(root, rel), 'utf8');
 
-function loadPage() {
+function loadPage(options = {}) {
   const html = read('index.html');
   const js = read('assets/site.js');
   const dom = new JSDOM(html, { url: 'https://cleanish.pages.dev/', runScripts: 'outside-only', pretendToBeVisual: true });
   const { window } = dom;
   const submitted = [];
   window.HTMLFormElement.prototype.submit = function () { submitted.push(this.id); };
+  if (options.supportsTimeline) window.CSS = { supports: () => true };
 
-  window.requestAnimationFrame = fn => { fn(0); return 1; };
+  let nextRaf = 1;
+  const rafQueue = new Map();
+  window.requestAnimationFrame = fn => { const id = nextRaf++; rafQueue.set(id, fn); return id; };
+  window.cancelAnimationFrame = id => rafQueue.delete(id);
+  const flushRaf = () => {
+    for (const [id, fn] of [...rafQueue]) { rafQueue.delete(id); fn(0); }
+  };
   let nextId = 1;
   const timers = new Map();
   window.setTimeout = (fn, delay) => { const id = nextId++; timers.set(id, { fn, delay }); return id; };
@@ -30,7 +37,7 @@ function loadPage() {
   };
 
   window.eval(js);
-  return { dom, window, document: window.document, submitted, timers, runTimers };
+  return { dom, window, document: window.document, submitted, timers, runTimers, flushRaf };
 }
 
 function submitForm(window, form) {
@@ -49,7 +56,7 @@ test('HTML structure: unique IDs, single form endpoint, no unfulfilled email pro
   assert.equal((html.match(/action="https:\/\/docs\.google\.com/g) || []).length, 0, 'endpoint should be centralized in the meta tag');
   for (const id of ['signup', 'signup-pop']) assert.match(html, new RegExp(`id="${id}"`));
   for (const id of ['err', 'err-pop']) {
-    assert.match(html, new RegExp(`id="${id}" class="form-err" hidden`));
+    assert.match(html, new RegExp(`id="${id}" class="form-err" role="alert" hidden`));
     assert.match(html, new RegExp(`<span class="err-msg">.*</span>.*assets/pack\\.pdf`));
   }
   assert.match(html, /aria-expanded="false" aria-controls="packCard"/);
@@ -73,12 +80,13 @@ test('README inventory and release manifest match the actual files', () => {
 });
 
 test('both signup forms validate email, submit once, and show success only on iframe load', () => {
-  const { window, document, submitted, runTimers } = loadPage();
+  const { window, document, submitted, runTimers, flushRaf } = loadPage();
   const cases = [
     { form: 'signup', input: 'email', err: 'err', btn: 'go', sink: 'gf_sink', done: 'done' },
     { form: 'signup-pop', input: 'email-pop', err: 'err-pop', btn: 'go-pop', sink: 'gf_sink_pop', done: 'done-pop' }
   ];
   for (const c of cases) {
+    if (c.form === 'signup-pop') { document.getElementById('packOpen').click(); flushRaf(); }
     const form = document.getElementById(c.form);
     const input = document.getElementById(c.input);
     const err = document.getElementById(c.err);
@@ -113,6 +121,7 @@ test('both signup forms validate email, submit once, and show success only on if
     assert.equal(done.hidden, false);
     assert.equal(btn.disabled, false, 'button state must be restored');
     assert.equal(done.querySelector('a.dl').getAttribute('href'), 'assets/pack.pdf');
+    assert.equal(document.activeElement, done.querySelector('a.dl'), 'focus must move to the download link');
     assert.equal(err.hidden, true);
     runTimers(); // pending submit timeout must have been cleared
   }
@@ -136,7 +145,7 @@ test('submit timeout restores the form, shows the error and direct PDF fallback'
 });
 
 test('pop-out dialog: focus, aria state, focus trap, escape, and reopen race', () => {
-  const { window, document, runTimers } = loadPage();
+  const { window, document, runTimers, flushRaf } = loadPage();
   const card = document.getElementById('packCard');
   const openBtn = document.getElementById('packOpen');
   const closeBtn = document.getElementById('packClose');
@@ -145,6 +154,8 @@ test('pop-out dialog: focus, aria state, focus trap, escape, and reopen race', (
   openBtn.click();
   assert.equal(card.hidden, false);
   assert.equal(openBtn.getAttribute('aria-expanded'), 'true');
+  flushRaf();
+  assert.equal(card.classList.contains('open'), true);
   assert.equal(document.activeElement.id, 'email-pop');
 
   // Trap Tab from the last focusable element back to the first.
@@ -160,6 +171,7 @@ test('pop-out dialog: focus, aria state, focus trap, escape, and reopen race', (
 
   // Reopening before the 400ms hide timer must not hide the open card.
   openBtn.click();
+  flushRaf();
   assert.equal(card.hidden, false);
   runTimers(400);
   assert.equal(card.hidden, false, 'stale close timer hid the reopened dialog');
@@ -220,3 +232,99 @@ test('assets, alt text, internal links, and hosting config are consistent', () =
   assert.match(sitemap, /https:\/\/cleanish\.pages\.dev\//);
   assert.match(sitemap, /thanks\.html/);
 });
+
+test('modal: close before the opening animation frame stays closed', () => {
+  const { document, flushRaf, runTimers } = loadPage();
+  const card = document.getElementById('packCard');
+  const scrim = document.getElementById('packScrim');
+  document.getElementById('packOpen').click();
+  document.getElementById('packClose').click();
+  flushRaf(); // a stale rAF must not re-open a closed dialog
+  assert.equal(card.hidden, true);
+  assert.equal(card.classList.contains('open'), false);
+  assert.equal(scrim.classList.contains('open'), false);
+  runTimers(400);
+  assert.equal(card.hidden, true);
+});
+
+test('accessibility: landmarks, live regions, described inputs, placeholder contrast, reduced motion', () => {
+  const { document } = loadPage();
+  assert.equal(document.querySelector('main.wrap').tagName, 'MAIN');
+  for (const id of ['done', 'done-pop']) {
+    equalAttrs(document.getElementById(id), { role: 'status', 'aria-live': 'polite' });
+  }
+  for (const id of ['err', 'err-pop', 'locerr']) equalAttrs(document.getElementById(id), { role: 'alert' });
+  equalAttrs(document.getElementById('loc'), { 'aria-describedby': 'locerr' });
+  equalAttrs(document.getElementById('locresults'), { 'aria-live': 'polite' });
+
+  const css = read('index.html');
+  assert.match(css, /input\[type=email\]::placeholder \{ color:#55635e;/);
+  assert.match(css, /\.locbox input\[type=text\]::placeholder \{ color:#55635e;/);
+  assert.ok(contrast('#55635e', '#f7efdb') >= 4.5, 'placeholder contrast must meet WCAG AA');
+  assert.match(css, /\.shelf-toggle:focus-visible ~ \.shelf-open/);
+  assert.match(css, /\.samples picture:nth-child\(1\) img, \.samples picture:nth-child\(2\) img, \.samples picture:nth-child\(3\) img \{ transform:none; \}/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\*, \*::before, \*::after \{ animation:none !important; transition:none !important; \}/);
+  assert.doesNotMatch(css, /\.feel-row/, 'dead CSS class must stay removed');
+});
+
+test('metadata: canonical/OG/sitemap URLs, ALT tags, and accurate favicon sizes', () => {
+  for (const file of ['index.html', 'thanks.html']) {
+    const html = read(file);
+    const dom = new JSDOM(html);
+    const metaUrls = [
+      ...dom.window.document.querySelectorAll('link[rel=canonical], meta[property^="og:"], meta[name^="twitter:"]')
+    ].map(el => el.getAttribute('href') || el.getAttribute('content')).filter(v => v && v.startsWith('http'));
+    assert.ok(metaUrls.length > 0, `${file} has no canonical/OG URLs`);
+    for (const url of metaUrls) {
+      assert.ok(url.startsWith('https://cleanish.pages.dev'), `${file} metadata URL not on canonical host: ${url}`);
+    }
+    for (const a of dom.window.document.querySelectorAll('a[href]')) {
+      assert.doesNotMatch(a.getAttribute('href'), /mailto:|\/email|email-/i, 'no email slug in public URLs');
+    }
+    assert.match(html, /property="og:image:alt"/);
+    assert.match(html, /name="twitter:image:alt"/);
+    assert.match(html, /href="\/favicon\.ico" sizes="16x16 32x32 48x48"/);
+    assert.doesNotMatch(html, /sinceretoons/i);
+  }
+  assert.match(read('sitemap.xml'), /<loc>https:\/\/cleanish\.pages\.dev\/<\/loc>/);
+  assert.match(read('sitemap.xml'), /<loc>https:\/\/cleanish\.pages\.dev\/thanks\.html<\/loc>/);
+  assert.match(read('robots.txt'), /Sitemap: https:\/\/cleanish\.pages\.dev\/sitemap\.xml/);
+  const ico = fs.readFileSync(path.join(root, 'favicon.ico'));
+  const count = ico.readUInt16LE(4);
+  const sizes = Array.from({ length: count }, (_, i) => {
+    const entry = ico.subarray(6 + i * 16, 6 + (i + 1) * 16);
+    return [entry[0] || 256, entry[1] || 256];
+  });
+  assert.deepEqual(sizes, [[16, 16], [32, 32], [48, 48]]);
+});
+
+test('CSP hardening, honest copy, and scroll-driven reveal path', () => {
+  const csp = read('_headers');
+  for (const directive of ["object-src 'none'", "frame-ancestors 'self'", 'upgrade-insecure-requests']) {
+    assert.ok(csp.includes(directive), `CSP missing ${directive}`);
+  }
+  const publicCopy = ['index.html', 'thanks.html', 'assets/site.js'].map(read).join('\n');
+  assert.doesNotMatch(publicCopy, /inbox|new volumes|email gets|sinceretoons|mailto:|\/email/i);
+  assert.match(read('index.html'), /the SMART Recovery link below opens with your location/);
+
+  const { document } = loadPage({ supportsTimeline: true });
+  const samples = document.querySelector('.samples');
+  assert.equal(samples.classList.contains('feel-reveal'), true, 'timeline browsers should get scroll reveals');
+  assert.equal(samples.classList.contains('js-reveal'), false, 'IO fallback must not be active with scroll timelines');
+});
+
+function equalAttrs(el, expected) {
+  for (const [name, value] of Object.entries(expected)) {
+    assert.equal(el.getAttribute(name), value, `#${el.id} ${name}`);
+  }
+}
+
+function contrast(fg, bg) {
+  const lum = hex => {
+    const channels = hex.slice(1).match(/../g).map(x => parseInt(x, 16) / 255)
+      .map(v => v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+  };
+  const a = lum(fg), b = lum(bg);
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}

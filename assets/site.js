@@ -53,6 +53,8 @@
       err.hidden = true;
       form.hidden = true;
       done.hidden = false;
+      var link = done.querySelector('a.dl');
+      if (link && link.focus) link.focus({ preventScroll: true });
     }
 
     input.addEventListener('input', function () { err.hidden = true; });
@@ -64,7 +66,11 @@
         fail(defaultErr);
         return;
       }
-      if (pending || !endpoint) return;
+      if (pending) return;
+      if (!endpoint) {
+        fail('Signup is temporarily unavailable — take the pack anyway.');
+        return;
+      }
       pending = true;
       btn.disabled = true;
       btn.textContent = 'Sending…';
@@ -92,10 +98,12 @@
     res.style.display = 'block';
   });
 
-  /* ---- Scroll reveals (progressive enhancement: nothing dims unless IO is active) ---- */
+  /* ---- Scroll reveals (progressive enhancement: nothing dims unless JS activates them) ---- */
+  var revealEls = document.querySelectorAll('.samples, .shelf, .crisis, footer');
   var supportsTimeline = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
-  if (!reducedMotion() && !supportsTimeline && 'IntersectionObserver' in window) {
-    var revealEls = document.querySelectorAll('.samples, .shelf, .crisis, footer');
+  if (!reducedMotion() && supportsTimeline) {
+    revealEls.forEach(function (el) { el.classList.add('feel-reveal'); });
+  } else if (!reducedMotion() && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
@@ -112,6 +120,7 @@
   var closeBtn = document.getElementById('packClose');
   var lastFocus = null;
   var closeTimer = null;
+  var openRaf = null;
   var idleTimer = null;
 
   function focusableInCard() {
@@ -121,6 +130,7 @@
   }
   function openCard() {
     if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    if (openRaf) { cancelAnimationFrame(openRaf); openRaf = null; }
     if (idleTimer) { clearTimeout(idleTimer); idleTimer = null; }
     openBtn.classList.remove('pulse');
     lastFocus = document.activeElement;
@@ -128,28 +138,36 @@
     scrim.classList.add('open');
     openBtn.setAttribute('aria-expanded', 'true');
     if (pageWrap && 'inert' in pageWrap) pageWrap.inert = true;
-    requestAnimationFrame(function () {
+    openRaf = requestAnimationFrame(function () {
+      openRaf = null;
+      if (card.hidden) return;
       card.classList.add('open');
       var inp = document.getElementById('email-pop');
-      if (inp && !card.hidden) inp.focus({ preventScroll: true });
+      if (inp) inp.focus({ preventScroll: true });
     });
   }
   function closeCard() {
     if (card.hidden) return;
+    if (openRaf) { cancelAnimationFrame(openRaf); openRaf = null; }
     if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    var wasOpen = card.classList.contains('open');
     card.classList.remove('open');
     scrim.classList.remove('open');
     openBtn.setAttribute('aria-expanded', 'false');
     if (pageWrap && 'inert' in pageWrap) pageWrap.inert = false;
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
-    closeTimer = setTimeout(function () { card.hidden = true; closeTimer = null; }, reducedMotion() ? 0 : CLOSE_DELAY);
+    if (wasOpen) {
+      closeTimer = setTimeout(function () { card.hidden = true; closeTimer = null; }, reducedMotion() ? 0 : CLOSE_DELAY);
+    } else {
+      card.hidden = true;
+    }
   }
 
   openBtn.addEventListener('click', openCard);
   closeBtn.addEventListener('click', closeCard);
   scrim.addEventListener('click', closeCard);
   document.addEventListener('keydown', function (e) {
-    if (card.hidden) return;
+    if (card.hidden || closeTimer) return;
     if (e.key === 'Escape') { closeCard(); return; }
     if (e.key === 'Tab') {
       var items = focusableInCard();

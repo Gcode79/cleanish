@@ -3,16 +3,16 @@
   "generatedAt": "2026-12-31",
   "files": {
     "index.html": {
-      "bytes": 37597,
-      "sha256": "37a6674dd30f6602d5904c4b4f4089f569e916a33bd513db920e42a896bf2ef0"
+      "bytes": 37877,
+      "sha256": "0fd359688c68b6fa70085b8fdef6add40bca7cbf725bfd84695e4960eadeafe2"
     },
     "thanks.html": {
-      "bytes": 4336,
-      "sha256": "27e8f24f57fbe679407559c0324bc7e189adba68862e21b1c5e05fbbbe43217a"
+      "bytes": 4497,
+      "sha256": "b89b8a51247891b3f3eb3d23273f2b3f1fbcb85962db4d58d40236328dc5eb95"
     },
     "_headers": {
-      "bytes": 587,
-      "sha256": "a9a936d3596a8f260ab0fecca2f338f55fbe965c8362578aceb9903a28d4a160"
+      "bytes": 657,
+      "sha256": "d77375183b8d07edc4511fe399b512a7db8705ab83fdfab37fa997d2f6f5e872"
     },
     "robots.txt": {
       "bytes": 72,
@@ -39,8 +39,8 @@
       "sha256": "6e447b01f28932c37dde3d32c32e2607faada418f423e5f41edf9ce0c8829f2a"
     },
     "assets/site.js": {
-      "bytes": 7199,
-      "sha256": "8e0740835eb100aa4f5e88de73afa3d4f5772c580b4f74de4c19ab1ad3b1c80b"
+      "bytes": 7868,
+      "sha256": "3c4febdf4a421121fd808f7bdb6498cd8602e3898ddc0ad9885484f7cf6e415c"
     },
     "assets/bodega-meeting-motif.svg": {
       "bytes": 4017,

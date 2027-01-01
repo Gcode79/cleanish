@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Cleanish Quote Pack — Vol. 1, free</title>
-<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -20,10 +20,12 @@
 <meta property="og:image" content="https://cleanish.pages.dev/assets/ray.png">
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Ray Mendez, the star of Cleanish">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The Cleanish Quote Pack — Vol. 1, free">
 <meta name="twitter:description" content="The best lines from Cleanish — an animated recovery comedy — as a free printable quote pack. Funny until it isn't.">
 <meta name="twitter:image" content="https://cleanish.pages.dev/assets/ray.png">
+<meta name="twitter:image:alt" content="Ray Mendez, the star of Cleanish">
 <!-- Single source of truth for the Google Form endpoint; override with window.CLEANISH_FORM_ACTION for local test signups. -->
 <meta name="cleanish-form-endpoint" content="https://docs.google.com/forms/d/e/1FAIpQLScHPDtfuyHvwHUYwn_pi76KEoI10xObUMup1r9cuWk-p68XKA/formResponse">
 <style>
@@ -146,7 +148,7 @@
     box-shadow:inset 0 2px 6px rgba(0,0,0,.13), inset 0 -1px 0 rgba(255,255,255,.75), 0 5px 12px rgba(0,0,0,.18);
     position:relative; z-index:1;
   }
-  input[type=email]::placeholder { color:#71807a; opacity:1; }
+  input[type=email]::placeholder { color:#55635e; opacity:1; }
   input[type=email]:focus { outline:none; border-color:var(--amber); box-shadow:0 0 0 4px rgba(233,161,59,.30), inset 0 2px 5px rgba(0,0,0,.09), 0 6px 14px rgba(0,0,0,.16); }
   button, .dl {
     background:linear-gradient(180deg, #fff8dc 0%, #f7e9bd 38%, #eccb7d 72%, #dfa94d 100%); color:#063f3c;
@@ -225,7 +227,7 @@
   }
   .crisis-entry .site {
     display:inline-block; color:#063f3c; font-weight:bold; font-size:.98rem;
-    padding:10px 12px 10px 2px; margin-top:2px;
+    padding:12px 12px 12px 2px; margin-top:2px;
   }
   .crisis-entry .num:hover { border-bottom-color:#063f3c; }
   .crisis-entry p { color:#33524c; font-size:.92rem; line-height:1.5; }
@@ -268,6 +270,7 @@
     font-family:inherit; background:linear-gradient(180deg, #fffef9, #f7efdb); color:#173b38;
     box-shadow:inset 0 2px 6px rgba(0,0,0,.13), 0 5px 12px rgba(0,0,0,.16);
   }
+  .locbox input[type=text]::placeholder { color:#55635e; opacity:1; }
   .locbox input[type=text]:focus { outline:none; border-color:var(--amber); box-shadow:0 0 0 4px rgba(233,161,59,.30), inset 0 2px 5px rgba(0,0,0,.09); }
   .locbox button {
     width:auto; min-height:56px; padding:0 22px; font-size:1.05rem; flex:0 0 auto;
@@ -294,35 +297,28 @@
   }
   footer b { color:var(--cream); }
   @media (max-width:420px) {
-    .wrap { padding:34px 16px 54px; }
+    .wrap { padding:28px 16px 44px; }
     .wrap::before { margin-bottom:30px; }
-    h1 { font-size:2rem; }
+    h1 { font-size:2rem; margin-top:20px; }
     .face { width:148px; height:148px; }
-    .samples { gap:9px; padding:12px 8px 14px; }
     .trio { gap:10px; }
-    .trio .side { width:84px; height:84px; }
-    .trio .face { width:136px; height:136px; }
-    .band { padding:6px 13px; }
-    form, #done { padding:23px 15px 20px; }
-    label { font-size:1.03rem; }
-    button { min-height:56px; }
-    .band { margin-bottom:28px; }
-    p.lede { margin-bottom:24px; }
+    .trio .side { width:78px; height:78px; }
+    .trio .face { width:128px; height:128px; }
     .samples {
-      overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch;
+      gap:9px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch;
       justify-content:flex-start; margin-bottom:28px; padding:13px 10px 15px;
     }
     .samples::-webkit-scrollbar { display:none; }
     .samples picture { flex:0 0 47%; width:47%; scroll-snap-align:center; }
-    .samples picture img { transform:none; }
-    .trio .face { width:128px; height:128px; }
-    .trio .side { width:78px; height:78px; }
-    h1 { margin-top:20px; }
+    .samples picture:nth-child(1) img, .samples picture:nth-child(2) img, .samples picture:nth-child(3) img { transform:none; }
+    .band { padding:6px 13px; margin-bottom:28px; }
     .band .mini { padding:8px 2px; }
-    .wrap { padding-top:28px; }
+    form, #done { padding:23px 15px 20px; }
+    label { font-size:1.03rem; }
+    button { min-height:56px; }
+    p.lede { margin-bottom:24px; }
     .shelf { margin-top:32px; }
     footer { margin-top:30px; }
-    .wrap { padding-bottom:44px; }
   }
   @media (min-width:1024px) {
     .wrap { max-width:1140px; padding:54px 40px 72px; }
@@ -404,7 +400,7 @@ button:hover, .dl:hover{ transform:translateY(-2px); }
 </style>
 </head>
 <body>
-  <div class="wrap">
+  <main class="wrap">
     <div class="hero">
     <div class="trio">
       <picture>
@@ -464,11 +460,11 @@ button:hover, .dl:hover{ transform:translateY(-2px); }
       <input type="email" id="email" name="entry.1006119460" placeholder="you@example.com" autocomplete="email" required>
       <button type="submit" id="go">Take the pack</button>
       <p class="fine">The deal, flat: your email joins the Cleanish list, the pack downloads right here, and nothing else goes on the list. — Sal</p>
-      <p id="err" class="form-err" hidden><span class="err-msg">That didn't go through — check the address and try once more.</span> <a href="assets/pack.pdf" download>Take the pack anyway (PDF)</a></p>
+      <p id="err" class="form-err" role="alert" hidden><span class="err-msg">That didn't go through — check the address and try once more.</span> <a href="assets/pack.pdf" download>Take the pack anyway (PDF)</a></p>
     </form>
     <iframe name="gf_sink" id="gf_sink" style="display:none" title="signup response"></iframe>
 
-    <div id="done" hidden>
+    <div id="done" role="status" aria-live="polite" hidden>
       <div class="success-mark" aria-hidden="true">✓</div>
       <p><b>You did the thing.</b> Most people just scroll past the thing. Here's your pack — download it below. — T</p>
       <a class="dl" href="assets/pack.pdf" download>Take the pack (PDF)</a>
@@ -498,15 +494,15 @@ button:hover, .dl:hover{ transform:translateY(-2px); }
       <div class="shelf-rest">
       <div class="locbox">
         <h3>Find help near you</h3>
-        <p class="loc-sub">Meetings and treatment move around — so we don't keep a copy. Type where you are, and these open the live searches themselves: today's meetings, from the source.</p>
+        <p class="loc-sub">Meetings and treatment move around — so we don't keep a copy. Type where you are: the SMART Recovery link below opens with your location, and the other official finders open for you to type it there.</p>
         <form id="locform" novalidate>
           <div class="loc-row">
-            <input type="text" id="loc" placeholder="City or ZIP — e.g. Honolulu, HI" autocomplete="off" aria-label="Your city or ZIP code">
+            <input type="text" id="loc" placeholder="City or ZIP — e.g. Honolulu, HI" autocomplete="off" aria-label="Your city or ZIP code" aria-describedby="locerr">
             <button type="submit">Show me</button>
           </div>
         </form>
-        <p class="loc-err" id="locerr">Type a city or ZIP first — that's what aims the search.</p>
-        <div class="loc-results" id="locresults">
+        <p class="loc-err" id="locerr" role="alert">Type a city or ZIP first — that's what aims the search.</p>
+        <div class="loc-results" id="locresults" aria-live="polite">
           <p class="loc-near" id="locnear"></p>
           <a id="loc-smart" href="https://meetings.smartrecovery.org/meetings/" target="_blank" rel="noopener">
             <b>SMART Recovery meetings</b>
@@ -563,7 +559,7 @@ button:hover, .dl:hover{ transform:translateY(-2px); }
       New episodes every week · Funny until it isn't.<br>
       <span style="font-size:.84rem">Anonymous page-view analytics (Umami) · no location or health data collected.</span>
     </footer>
-  </div>
+  </main>
 
 <div class="feel-scrim" id="packScrim"></div>
 <div class="feel-card" id="packCard" role="dialog" aria-modal="true" aria-label="Get the Cleanish Quote Pack" hidden>
@@ -573,10 +569,10 @@ button:hover, .dl:hover{ transform:translateY(-2px); }
     <input type="email" id="email-pop" name="entry.1006119460" placeholder="you@example.com" autocomplete="email" required>
     <button type="submit" id="go-pop">Take the pack</button>
     <p class="fine">The deal, flat: your email joins the Cleanish list, the pack downloads right here, and nothing else goes on the list. — Sal</p>
-    <p id="err-pop" class="form-err" hidden><span class="err-msg">That didn't go through — check the address and try once more.</span> <a href="assets/pack.pdf" download>Take the pack anyway (PDF)</a></p>
+    <p id="err-pop" class="form-err" role="alert" hidden><span class="err-msg">That didn't go through — check the address and try once more.</span> <a href="assets/pack.pdf" download>Take the pack anyway (PDF)</a></p>
   </form>
   <iframe name="gf_sink_pop" id="gf_sink_pop" style="display:none" title="signup response"></iframe>
-  <div id="done-pop" hidden>
+  <div id="done-pop" role="status" aria-live="polite" hidden>
     <div class="success-mark" aria-hidden="true">✓</div>
     <p><b>You did the thing.</b> Most people just scroll past the thing. Here's your pack — download it below. — T</p>
     <a class="dl" href="assets/pack.pdf" download>Take the pack (PDF)</a>

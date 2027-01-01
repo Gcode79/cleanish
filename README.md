@@ -27,10 +27,10 @@ Status (as of 2026-12-31): LIVE. At the 2026-11-06 status check, Season 1 — se
 
 A static site: hand-written HTML with inline CSS, one external JavaScript file (`assets/site.js`), plus static assets. No framework, no build step, no server code, no database. The 24 files below are the **complete deployable bundle** — every file with its exact size — and match `release-manifest.json` (SHA-256 hashes) byte-for-byte:
 
-- `index.html` (37,597 bytes) — the page: offer, cast, samples, resources shelf, near-you routing, both signup forms, thanks state.
-- `thanks.html` (4,336 bytes) — the standalone thanks page used as a fallback link from both thanks states.
-- `assets/site.js` (7,199 bytes) — shared form validation/submission, location routing, modal behavior, scroll reveals.
-- `_headers` (587 bytes) — Cloudflare Pages security headers and CSP.
+- `index.html` (37,877 bytes) — the page: offer, cast, samples, resources shelf, near-you routing, both signup forms, thanks state.
+- `thanks.html` (4,497 bytes) — the standalone thanks page used as a fallback link from both thanks states.
+- `assets/site.js` (7,868 bytes) — shared form validation/submission, location routing, modal behavior, scroll reveals.
+- `_headers` (657 bytes) — Cloudflare Pages security headers and CSP.
 - `robots.txt` (72 bytes) · `sitemap.xml` (403 bytes) — crawler and sitemap metadata.
 - `favicon.ico` (8,650 bytes) · `favicon-32.png` (2,574 bytes) · `favicon-192.png` (51,174 bytes) · `apple-touch-icon.png` (46,186 bytes) — icon set.
 - `assets/pack.pdf` (1,181,053 bytes) — The Cleanish Quote Pack, Vol. 1 (10 pages), the deliverable.

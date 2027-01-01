@@ -34,9 +34,9 @@ Cloudflare Pages project `cleanish`, Pages-only (no Worker, no custom domain). T
 
 4. **Upload without deploying (preview deployment).**
    ```
-   npx wrangler pages deploy dist --project-name=cleanish --branch=main
+   npx wrangler pages deploy dist --project-name=cleanish --branch="qa-$(date +%Y%m%d%H%M%S)"
    ```
-   Wrangler prints a preview URL for this upload. Do **not** point production at it yet. (Dashboard equivalent: Pages → `cleanish` → Deployments → Create a new deployment → upload the `dist/` folder.)
+   Use a non-`main` branch name so this is a preview deployment, **not** a production flip — uploading to `--branch=main` deploys to production immediately. Wrangler prints the preview URL. (Dashboard equivalent: Pages → `cleanish` → Deployments → Create a new deployment → upload the `dist/` folder without promoting it to production.)
 
 5. **Read back and compare.**
    ```
